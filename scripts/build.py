@@ -66,8 +66,8 @@ def collect():
 
 def picture(name, alt):
     return f'''<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">
-  <img src="assets/{name}-light.svg" width="100%" alt="{escape(alt,quote=True)}">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg?v=2">
+  <img src="assets/{name}-light.svg?v=2" width="100%" alt="{escape(alt,quote=True)}">
 </picture>'''
 
 
@@ -114,11 +114,11 @@ Logged out. Scout still on patrol.
 </p>
 
 <p align="center">
-  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
+  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=2" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
+  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=2" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
   &nbsp;
-  <a href="{URL}"><img src="assets/scanner.svg" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=%3E_+VIEWS" height="28" alt="Profile views" align="middle"></a>
+  <a href="{URL}"><img src="assets/scanner.svg?v=2" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>'''
     if CFG['links']:
         intro += '\n\n'+' · '.join(f'[{k}]({v})' for k,v in CFG['links'].items())
@@ -164,8 +164,8 @@ The scout found one broken pattern. **Open the odd row.**
     alt = f'Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
     stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
     if theme == 'echo':
-        stats = ('## 🟣 &nbsp; Activity\n\n<a href="https://astifo.github.io/astifo/">'+picture('activity',alt)+
-                 '</a>\n\n[Play chase ↗](https://astifo.github.io/astifo/) · Move your pointer or drag across the grid.')
+        stats = ('## 🟣 &nbsp; Activity\n\n<p><a href="https://astifo.github.io/astifo/">'+picture('activity',alt)+
+                 '</a></p>\n\n[Play chase ↗](https://astifo.github.io/astifo/) · Move your pointer or drag across the grid.')
     if theme != 'echo':
         stats += '\n\n'+alt
     sections = [intro,projects,stats,kit]
@@ -177,7 +177,7 @@ The scout found one broken pattern. **Open the odd row.**
                 extra.append(source[k] if k in ('goal','hobbies') else f'**{k.capitalize()}**  {source[k]}')
     if extra:
         sections.append('## 🌙 &nbsp; Off script\n\n'+'\n\n'.join(extra))
-    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg" width="260" alt="Made with 🤍 by Astifo"></a></p>')
+    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=2" width="260" alt="Made with 🤍 by Astifo"></a></p>')
     return '\n\n'.join(sections)+'\n'
 
 

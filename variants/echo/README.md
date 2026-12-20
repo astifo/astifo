@@ -1,7 +1,7 @@
 <details>
 <summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=2">
+  <img src="assets/hero-light.svg?v=2" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.">
 </picture></summary>
 
 ```yaml
@@ -41,11 +41,11 @@ Logged out. Scout still on patrol.
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/rajeshb-astifo/"><img src="assets/linkedin.svg" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
+  <a href="https://www.linkedin.com/in/rajeshb-astifo/"><img src="assets/linkedin.svg?v=2" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:hello.astifo@gmail.com"><img src="assets/email.svg" height="40" alt="Email Rajesh" title="hello.astifo@gmail.com" align="middle"></a>
+  <a href="mailto:hello.astifo@gmail.com"><img src="assets/email.svg?v=2" height="40" alt="Email Rajesh" title="hello.astifo@gmail.com" align="middle"></a>
   &nbsp;
-  <a href="https://github.com/astifo"><img src="assets/scanner.svg" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=%3E_+VIEWS" height="28" alt="Profile views" align="middle"></a>
+  <a href="https://github.com/astifo"><img src="assets/scanner.svg?v=2" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>
 
 ### 🎮 &nbsp; Unlock my intro
@@ -88,10 +88,10 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 ## 🟣 &nbsp; Activity
 
-<a href="https://astifo.github.io/astifo/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
-</picture></a>
+<p><a href="https://astifo.github.io/astifo/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=2">
+  <img src="assets/activity-light.svg?v=2" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
+</picture></a></p>
 
 [Play chase ↗](https://astifo.github.io/astifo/) · Move your pointer or drag across the grid.
 
@@ -99,8 +99,8 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 <details>
 <summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg?v=2">
+  <img src="assets/tools-light.svg?v=2" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
 </picture></summary>
 
 **Code** · C++, Python<br>
@@ -124,4 +124,4 @@ Away from the terminal, I edit and design digital artwork.
 
 ---
 
-<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg" width="260" alt="Made with 🤍 by Astifo"></a></p>
+<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=2" width="260" alt="Made with 🤍 by Astifo"></a></p>
