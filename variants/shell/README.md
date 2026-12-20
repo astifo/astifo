@@ -24,26 +24,26 @@
 
 ### 🎮 &nbsp; Unlock my intro
 
-The scout picked **✊ Rock**. Choose the hand that beats it to unlock my intro.
+The scout picked **✌️ Scissors**. Choose the hand that beats it to unlock my intro.
 
 <details>
 <summary>✊ &nbsp; Rock</summary>
 
-A tie. Try another hand.
+<img src="assets/rock.svg?v=6" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
 
 </details>
 
 <details>
 <summary>✋ &nbsp; Paper</summary>
 
-<img src="assets/paper.svg?v=6" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
+Scissors beats paper. Try again.
 
 </details>
 
 <details>
 <summary>✌️ &nbsp; Scissors</summary>
 
-Rock beats scissors. Try again.
+A tie. Try another hand.
 
 </details>
 
@@ -51,23 +51,23 @@ Rock beats scissors. Try again.
 
 ## 🛰️ &nbsp; Follow the trace
 
-`01`  **[GraphVerse](https://github.com/astifo/graph_conversion)**<br>
-Turn a Windows snapshot into a graph of processes, memory and sockets.
+`01`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
+Why does a Windows Defender race condition behave differently from one machine to the next?
 
 `02`  **[Malware Analysis](https://github.com/astifo/Malware_Analysis)**<br>
 Explore ransomware traces in 3D and train a graph neural network on the same data.
 
-`03`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
-Why does a Windows Defender race condition behave differently from one machine to the next?
+`03`  **[GraphVerse](https://github.com/astifo/graph_conversion)**<br>
+Turn a Windows snapshot into a graph of processes, memory and sockets.
 
 ## 🟣 &nbsp; Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=5">
-  <img src="assets/activity-light.svg?v=5" width="100%" alt="Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <img src="assets/activity-light.svg?v=5" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
 </picture>
 
-Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days
+Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days
 
 ## ⚡ &nbsp; Astifo’s Workbench
 
@@ -84,7 +84,7 @@ Last 365 days · Current streak 16 days · Best streak 79 days · 267 active day
 **Web** · TypeScript, React, Next.js, Express<br>
 **Tools** · Git
 
-**See it in use** · [GraphVerse](https://github.com/astifo/graph_conversion) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
+**See it in use** · [RoguePlanet](https://github.com/astifo/RoguePlanet) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [GraphVerse](https://github.com/astifo/graph_conversion)
 
 </details>
 
