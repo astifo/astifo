@@ -62,10 +62,10 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=4">
-  <img src="assets/activity-light.svg?v=4" width="100%" alt="Last 365 days · Current streak 0 days · Best streak 79 days · 266 active days">
+  <img src="assets/activity-light.svg?v=4" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
 </picture>
 
-Last 365 days · Current streak 0 days · Best streak 79 days · 266 active days
+Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days
 
 ## ⚡ &nbsp; Astifo’s Workbench
 
