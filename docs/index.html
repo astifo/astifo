@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Scout chase · Astifo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 78% 0,#341765,transparent 58%),#090619;color:#f7f2ff;font:16px/1.5 system-ui;min-height:100vh;display:grid;place-items:center}
+main{width:min(1050px,94vw);padding:28px 0}
+a{color:#70f8ef;text-decoration:none}
+nav,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,button,output{font:600 14px monospace;letter-spacing:1px}
+nav{color:#ff7d81}
+header{margin:50px 0 24px}
+h1{margin:0;font-size:clamp(36px,7vw,80px);letter-spacing:-.065em;line-height:1;font-style:italic}
+h1 span{color:#bb91ff}
+p{color:#d1c0ee;margin:12px 0}
+button{background:#351662;border:1px solid #9972dd;color:#fff;border-radius:24px;padding:13px 20px;cursor:pointer}
+button:hover{background:#5827a8}
+#board{background:#100923;box-shadow:0 24px 65px #06021188;border:1px solid #8051c5;border-radius:20px;overflow:hidden;touch-action:none}
+#board:focus-visible,button:focus-visible{outline:3px solid #65fff1}
+object{display:block;width:100%;aspect-ratio:960/270;pointer-events:none}
+footer{margin-top:16px;font-size:14px;color:#bba6d8}
+output{color:#ffd586}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://github.com/astifo">← ASTIFO</a><span>0ff5cr!pt</span></nav>
+<header><div><h1>Scout <span>chase</span></h1>
+<p>Keep moving. The longer you dodge the scout, the faster it flies.</p></div>
+<button id="pause">Pause</button></header>
+<div id="board" tabindex="0" role="application" aria-label="Scout chase. Move the pointer, drag or use the arrow keys. Escape returns to patrol.">
+<object data="board.svg" type="image/svg+xml" tabindex="-1"></object>
+</div>
+<footer><span>Move, drag or use arrow keys · Esc to reset</span><output id="score">PATROL</output></footer>
+<p id="hint">GitHub contribution grid · Rajesh B</p>
+</main>
+<script>
+const board=document.querySelector('#board'), object=board.querySelector('object')
+const pause=document.querySelector('#pause'), score=document.querySelector('#score')
+let ready=false
+function start(){
+ const svg=object.contentDocument?.documentElement
+ if(ready || svg?.localName!=='svg')return
+ ready=true
+ const train=[...svg.querySelectorAll('.train')].reverse()
+ const cells=[...svg.querySelectorAll('rect:has(>title)')]
+ const path=[]
+ for(let i=0;i<26;i++){
+   const col=cells.slice(i*7,i*7+7).map(r=>[+r.getAttribute('x')+14,+r.getAttribute('y')+13])
+   path.push(...(i%2?col.reverse():col))
+ }
+ // Read only the calendar colors from the daily public profile export.
+ fetch('https://raw.githubusercontent.com/astifo/astifo/main/assets/activity-dark.svg').then(r=>r.text()).then(text=>{
+   const live=new DOMParser().parseFromString(text,'image/svg+xml').querySelectorAll('rect:has(>title)')
+   if(live.length<176) return
+   cells.forEach((cell,i)=>{
+     const fill=live[i]?.getAttribute('fill')
+     cell.setAttribute('fill',/^#[0-9a-f]{6}$/i.test(fill)?fill:'#30214b')
+   })
+ }).catch(()=>{})
+ const target=document.createElementNS(svg.namespaceURI,'circle')
+ for(const [attr,value] of Object.entries({r:13,stroke:'#fff','stroke-width':4,fill:'#ff526c'})) target.setAttribute(attr,value)
+ svg.append(target)
+ let x=42,y=38,tx=480,ty=134,index=1,direction=1,elapsed=0,best=0,last=0,chasing=false,caught=false
+ let stopped=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const tail=[]
+ function state(){
+   pause.textContent=stopped?'Resume':'Pause'
+   score.textContent=stopped?'PAUSED':(caught?'CAUGHT':chasing?'CHASE':'PATROL')+'  '+elapsed.toFixed(1)+'s  /  BEST '+best.toFixed(1)+'s'
+   target.style.display=chasing?'':'none'
+ }
+ function reset(hit=false){
+   chasing=false; caught=hit
+   if(!hit)elapsed=0
+   index=path.reduce((win,p,i)=>Math.hypot(p[0]-x,p[1]-y)<Math.hypot(path[win][0]-x,path[win][1]-y)?i:win,0)
+   state()
+ }
+ function aim(a,b){
+   if(stopped)return
+   if(!chasing)elapsed=0
+   chasing=true; caught=false
+   tx=Math.min(944,Math.max(16,a));ty=Math.min(254,Math.max(16,b))
+   target.setAttribute('cx',tx);target.setAttribute('cy',ty)
+   state()
+ }
+ function move(e){
+   const r=object.getBoundingClientRect()
+   aim((e.clientX-r.left)*960/r.width,(e.clientY-r.top)*270/r.height)
+ }
+ board.onpointerenter=board.onpointermove=board.onpointerdown=move
+ board.onpointerleave=board.onpointercancel=()=>{if(chasing)reset()}
+ board.onpointerup=e=>{if(e.pointerType!=='mouse'&&chasing)reset()}
+ board.onkeydown=e=>{
+   const delta={ArrowUp:[0,-35],ArrowDown:[0,35],ArrowLeft:[-35,0],ArrowRight:[35,0]}[e.key]
+   if(delta){e.preventDefault();aim(tx+delta[0],ty+delta[1])}
+   if(e.key==='Escape')reset()
+ }
+ pause.onclick=()=>{stopped=!stopped;state()}
+ function tick(now){
+   const dt=Math.min(.05,(now-last)/1000);last=now
+   if(!stopped){
+     const [a,b]=chasing?[tx,ty]:path[index]
+     const dist=Math.hypot(a-x,b-y),step=dt*(chasing?190+elapsed*23:210)
+     if(chasing){
+       elapsed+=dt;best=Math.max(elapsed,best)
+       if(dist<23)reset(true)
+       state()
+     }else if(dist<=step){
+       if(index===path.length-1)direction=-1
+       if(index===0)direction=1
+       index+=direction
+     }
+     const k=Math.min(1,step/Math.max(.001,dist))
+     x+=(a-x)*k;y+=(b-y)*k
+   }
+   if(!tail.length||Math.hypot(x-tail[0][0],y-tail[0][1])>=13)tail.unshift([x,y])
+   tail.length=Math.min(tail.length,train.length)
+   train.forEach((node,i)=>{
+     const [u,v]=i?(tail[i]||[x,y]):[x,y]
+     node.style.cssText='animation:none;display:inline;transform:translate('+u+'px,'+v+'px)'
+   })
+   requestAnimationFrame(tick)
+ }
+ state();requestAnimationFrame(tick)
+}
+object.addEventListener('load',start)
+start()
+</script>
+</body>
+</html>
