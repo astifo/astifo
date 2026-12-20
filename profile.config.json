@@ -1,0 +1,42 @@
+{
+  "theme": "orbit",
+  "role": "Ethical hacker",
+  "about": "A process exits. What did it leave behind? I build graphs from Windows snapshots and ransomware traces to find out.",
+  "stack": {},
+  "now": "",
+  "learning": "",
+  "pin": [],
+  "hide": [],
+  "projects": {
+    "graph_conversion": {
+      "title": "GraphVerse",
+      "blurb": "Turn a Windows snapshot into a graph of processes, memory and sockets."
+    },
+    "Malware_Analysis": {
+      "title": "Malware Analysis",
+      "blurb": "Explore ransomware traces in 3D and train a graph neural network on the same data."
+    },
+    "RoguePlanet": {
+      "title": "RoguePlanet",
+      "blurb": "Why does a Windows Defender race condition behave differently from one machine to the next?"
+    }
+  },
+  "linkedin": {
+    "url": "https://www.linkedin.com/in/rajeshb-astifo/",
+    "headline": "",
+    "about": "",
+    "experience": "",
+    "education": "",
+    "skills": "",
+    "certifications": "",
+    "projects": ""
+  },
+  "hobbies": "",
+  "quotes": "",
+  "music": "",
+  "games": "",
+  "philosophy": "",
+  "humor": "",
+  "goal": "",
+  "links": {}
+}

@@ -1,0 +1,31 @@
+# Maintaining Astifo
+
+The public [astifo/astifo](https://github.com/astifo/astifo) repository exists, and Actions is enabled. Publish these files on main to start. The included workflow requests contents write for this job. Keep the default token read-only. If a branch rule blocks bot commits, use a reviewed change through your normal branch process. No personal token, tracking account or external image service is required.
+
+1. In Actions → Refresh profile → Run workflow, choose main. The first push of the workflow also triggers a run. There is only one workflow.
+2. Check the job log, README and four files in assets. An unchanged run skips the commit. A failure leaves the last published files in place. Scheduled runs are Tuesday at 03:23 UTC. A public repository's schedule can be disabled after extended inactivity.
+3. Open [the profile](https://github.com/astifo) in both appearances, test the project links, expand $ exit and try a phone. Image caches may lag. Optionally pin GraphVerse and Malware_Analysis through Customize your pins. The README pin list is independent. Suggested bio is “0ff5cr!pt · Ethical hacker · Windows forensics & behavior graphs”. Optional status is “Following the next edge.”
+4. To preview locally, use Python 3.10+ with authenticated GitHub CLI and run `python scripts/build.py`. Review the diff. Generated files are overwritten.
+
+## Update in 60 seconds
+
+Edit [profile.config.json](profile.config.json) on main, change a value inside the quotes, commit, then check Actions. Use only public text. All examples below illustrate format. They are not new biographical claims. Empty personal fields disappear. Copy LinkedIn text manually. No scraping or automatic synchronization.
+
+| Field | Example and placement |
+|---|---|
+| theme | "orbit", "shell" or "echo" selects the root and builds the other two in variants. After switching, an old variant folder of the selected theme can remain as a snapshot. |
+| role, about | "Ethical hacker" and "I turn traces into graphs." set the title and intro. |
+| stack | {"Code":["Python","C++"],"Graphs":["NetworkX"]} replaces all groups. {} restores automatic groups. |
+| now, learning | "Revisiting GraphVerse" replaces latest push. "Graph classification" adds a learning line. |
+| pin, hide | ["Malware_Analysis","graph_conversion"] orders projects first. ["RoguePlanet"] excludes a project from automatic selection. Do not pin and hide the same name. |
+| projects | {"graph_conversion":{"title":"GraphVerse","blurb":"Explore a Windows snapshot."}} customizes the label and sentence. Keys match repository case. |
+| linkedin.url | "https://www.linkedin.com/in/rajeshb-astifo/" supplies both contact links. |
+| linkedin.headline, linkedin.about | "Ethical hacker", "I work with host telemetry." override role and about when set. |
+| linkedin.experience, linkedin.education | "Role · Organization · Dates", "Course · School · Year" appear below the terminal. |
+| linkedin.skills, linkedin.certifications, linkedin.projects | "Python", "Credential · Issuer · Year", "[Project](https://example.org)" add separate rows below the terminal. |
+| hobbies, music, games | "Photography", "Ambient", "Chess" add personal rows. |
+| quotes, philosophy, humor | "Hack Never Says Me Bye", "Follow the evidence", "One last commit." supply visible text. For humor write the actual line. |
+| goal | "Open to research collaborations" adds a public goal. |
+| links | {"Portfolio":"https://example.org","X":"https://x.com/example","Email":"mailto:me@example.org","Blog":"https://example.org/blog"} adds links beside the role. |
+
+Automatic order is pins, featured topic, then newest push, filling three places or more if pinned. Only public, unarchived originals are eligible. Zero-size entries need a pin or featured topic. The latest push uses eligible projects regardless of order. Language shares count GitHub Linguist bytes across selected projects, including bundled code. The biggest three are shown. The toolkit filters build files and bundled JS for the initial lineup and checks the graph dependencies in requirements.txt. PyG means PyTorch Geometric. The calendar uses the 26 most recent GitHub calendar columns including the current partial week. Counts can vary with the visibility of the token. The moving trail is decoration, not another measure.
