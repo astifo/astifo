@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unlock my intro · Astifo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 10%,#361563,transparent 65%),#090619;color:#f7f2ff;font:17px/1.55 system-ui;display:grid;place-items:center;min-height:100svh}
+main{width:min(630px,94vw);padding:clamp(16px,5vw,40px)}
+a,button{color:#82fff1}a{text-decoration:none}h1{margin:26px 0 8px;font-size:clamp(34px,7vw,56px);letter-spacing:-.055em}
+strong{color:#ffda91}header,footer{display:flex;align-items:center;justify-content:space-between;font:600 14px monospace}
+header span{color:#ff8fa7}.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+button{cursor:pointer;font:inherit;border:none;background:none;padding:10px 0}
+.moves button{background:#21113f;border:1px solid #855bcb;border-radius:18px;box-shadow:0 5px #140525;color:white;padding:20px 0}
+.moves span{display:block;font-size:clamp(34px,8vw,58px)}
+.moves button:is(:hover,:focus-visible){background:#492277;border-color:#89fff5;transform:translateY(-3px)}
+#result{margin:28px 0 16px;color:#83fcea;min-height:2em}
+#bio{white-space:pre-line;border-left:3px solid #bb92ff;padding-left:18px}
+</style>
+<main>
+<header><a href="https://github.com/astifo">← ASTIFO</a><span>0ff5cr!pt</span></header>
+<h1>Unlock my intro</h1>
+<p>The scout picked <strong id="pick"></strong>. Choose the hand that beats it.</p>
+<div class="moves">
+<button><span>✊</span>Rock</button>
+<button><span>✋</span>Paper</button>
+<button><span>✌️</span>Scissors</button>
+</div>
+<div id="result" role="status"></div>
+<p hidden id="bio">I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.
+
+A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.</p>
+<footer><button id="again">↻ Shuffle</button><a href="https://github.com/astifo">Back to profile</a></footer>
+</main>
+<script>
+const moves = [...document.querySelectorAll('.moves button')]
+const result = document.querySelector('#result'), bio = document.querySelector('#bio')
+let scout
+function draw(){
+  try {
+    const previous = localStorage.getItem('scout-hand')
+    if(previous!==null) scout = Number(previous)
+  } catch {}
+  scout = scout===undefined ? Math.floor(Math.random()*3) : (scout+1+Math.floor(Math.random()*2))%3
+  try {localStorage.setItem('scout-hand',String(scout))} catch {}
+  document.querySelector('#pick').textContent = moves[scout].innerText.replace('\n',' ')
+  result.textContent = ''
+  bio.hidden = true
+}
+moves.forEach((button,i)=>button.onclick=()=>{
+  const outcome = (i-scout+3)%3
+  result.textContent = ['A tie. Try again.','You win! Intro unlocked.','The scout wins. Try again.'][outcome]
+  bio.hidden = outcome!==1
+})
+document.querySelector('#again').onclick=draw
+window.addEventListener('pageshow',event=>{if(event.persisted)draw()})
+draw()
+fetch('https://raw.githubusercontent.com/astifo/astifo/main/profile.config.json')
+  .then(r=>r.json()).then(c=>{bio.textContent=(c.linkedin.about||c.about).replaceAll('**','')}).catch(()=>{})
+</script>
+</html>

@@ -248,8 +248,8 @@ def neon(dark):
     body += path(ALIAS,'#ff432c',3.5,'class="glitch" opacity="0"')+'</g>'
     body += '<defs>'+lettering('RubikGlitch',48,276,506,'currentColor','id="motto"')+'</defs>'
     body += '<use href="#motto" y="3" color="#b03366"/><use href="#motto" color="#ffe491"/>'
-    body += '<g class="signal">'+lettering('Gafata',424,343,132,'#ff4258','filter="url(#glow)" opacity=".55"')
-    body += lettering('Gafata',424,343,132,'#ff8990','stroke="#ff8990" stroke-width="26"')+'</g>'
+    body += '<g class="signal">'+lettering('Chiller',425,337,130,'#ff4258','filter="url(#glow)" opacity=".55"')
+    body += lettering('Chiller',425,337,130,'#ff8990','stroke="#ff8990" stroke-width="49" stroke-linejoin="round"')+'</g>'
     body += label(46,370,'[ + ]  JACK IN','#94fff2',22,'letter-spacing="2"')
     return svg('Rajesh B · Astifo — Hack Never Says Me Bye',396,'#100923' if dark else '#53298d',body)
 
@@ -350,17 +350,18 @@ def contact_icon(network):
 
 def signoff():
     return """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="78" viewBox="0 0 320 78">
-<title>Made with 🤍 by Astifo</title><style>""" + FONT + """</style>
+<title>Made with 🤍 by Astifo</title>
 <defs>
  <filter id="aura" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="5"/></filter>
  <path id="heart" d="M130 51C101 32 122 22 130 33C138 22 159 32 130 51Z" fill="white"/>
 </defs>
 <style>@media(prefers-reduced-motion:no-preference){.halo{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.5;transform:translateY(-3px)}}}</style>
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}}</style>
 <rect x="1" y="3" width="318" height="72" rx="36" fill="#170e31"/>
-<g font-size="18" font-family="Roboto,Arial,sans-serif" font-style="italic" fill="#eadbff">
+<g font-size="18" font-family="Georgia,serif" font-style="italic" fill="#eadbff">
 <text x="20" y="45">Made with</text><text x="157" y="45">by</text></g>
-<g class="halo"><use href="#heart" filter="url(#aura)"/></g><use href="#heart"/>
+<g class="halo" filter="url(#aura)"><use href="#heart" stroke="white" stroke-width="7"/></g>
+<use href="#heart" filter="url(#aura)" opacity=".7"/><use href="#heart"/>
 """ + lettering('Hugh',191,10,109,'#edd4ff')+'</svg>\n'
 
 
@@ -376,14 +377,14 @@ def scanner():
 
 
 
-def terminal(role, project, goal):
+def terminal(role, project):
     lines = [('name','Rajesh B'),('alias','Astifo'),('role','')]
     lines.extend(('',part) for part in role.split(' · '))
     lines += [('studying','B.Tech CSE (Cybersecurity)'),('campus','VIT Chennai'),
               ('focus',''),('','Digital forensics & network defense'),
               ('','Windows telemetry & malware analysis'),('','Graph neural networks'),
               ('project',project),('offscreen','Editing & digital design'),
-              ('motto','"Hack Never Says Me Bye"'),('status',goal)]
+              ('motto','"Hack Never Says Me Bye"')]
     h = 196+len(lines)*26
     body = """<style>
     @media(prefers-reduced-motion:no-preference){
@@ -402,10 +403,10 @@ def terminal(role, project, goal):
         return f'<{tag} class="reveal" style="animation-name:{key}">{content}</{tag}>'
 
     def command(y,cmd,start):
-        prompt = label(28,y,'0ff5cr!pt:~$', '#7bfbe1',21,'font-weight="bold"')
+        prompt = label(28,y,'0ff5cr!pt:~$', '#7bfbe1',21)
         result = show(prompt,start) if start else prompt
         letters = ''.join(show(c,start+.4+.32*i,'tspan') for i,c in enumerate(cmd))
-        return result + f'<text x="159" y="{y}" fill="#ffda88" font-size="21">{letters}</text>'
+        return result + f'<text x="195" y="{y}" fill="#ffda88" font-size="21">{letters}</text>'
 
     body += command(76,'whoami',0)
     for i,(key,value) in enumerate(lines):
@@ -414,51 +415,31 @@ def terminal(role, project, goal):
         if key:
             row = label(28,y,key,'#c4a2ff',21)+label(153,y,':','#8b78ae',21)
         text = value if key else '- '+value
-        row += label(180,y,text,'#6bffdd' if key=='status' else '#eae5ff',min(21,1350//max(1,len(text))))
+        row += label(180,y,text,'#eae5ff',min(21,1350//max(1,len(text))))
         body += show(row,2.55+i*.095)
     body += command(h-60,'exit',5.4)
     body += show(label(28,h-24,'Logged out. Scout still on patrol.','#ff9aaa',21),7.3)
     body += '<style>'+''.join(timing.values())+'</style>'
-    return svg('0ff5cr!pt:~$ whoami · '+role+' · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.',h,'#0b0917',body)
+    return svg('0ff5cr!pt:~$ whoami · '+role+' · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.',h,'#0b0917',body).replace(FONT, 'text{font-family:Consolas,"Liberation Mono",monospace}')
 
 
 HANDS = ('Rock','Paper','Scissors')
 
 
-def match(pick, start, about):
-    """One timeline keeps the scout move and score together, including on replay."""
-    body = """<style>
-    .round{opacity:0}.won{opacity:1}
-    @media(prefers-reduced-motion:no-preference){
-      .round{animation:turn 9s steps(1,end) infinite}
-      @keyframes turn{0%{opacity:1}33.3333%,100%{opacity:0}}
-      @keyframes unlock{from{opacity:0}to{opacity:1}}
-    }
-    </style>"""
+def match(pick, about):
+    # Each winning image is immutable for its hand, even if GitHub caches it.
     win = (pick-1)%3
-    delay = (win-start)%3*3
-    for i in range(3):
-        opponent = (start+i)%3
-        outcome = (pick-opponent)%3
-        result = ['Draw','You win','Scout wins'][outcome]
-        color = ['#debbff','#75ffdc','#ffadbc'][outcome]
-        body += f'<g class="round{" won" if opponent==win else ""}" style="animation-delay:{i*3-9}s">'
-        body += label(30,49,'You  /  '+HANDS[pick],'#f8f5ff',31)
-        body += label(345,49,'Scout  /  '+HANDS[opponent],'#ffdb8c',31)
-        body += label(925,49,result,color,31,'text-anchor="end" font-weight="bold"')+'</g>'
-    # Leave the intro visible after the first winning hand.
+    body = label(30,49,'You  /  '+HANDS[pick],'#f8f5ff',31)
+    body += label(345,49,'Scout  /  '+HANDS[win],'#ffdb8c',31)
+    body += label(925,49,'You win','#75ffdc',31,'text-anchor="end" font-weight="bold"')
     body += path('M30 75H930','#563782')
-    body += label(30,132,'Waiting for your first win…','#ccb3ff',30)
     lines = []
     for paragraph in about.replace('**','').splitlines():
         lines.extend(wrap(paragraph,57))
-    h = 156+len(lines)*39
-    body += f'<style>@media(prefers-reduced-motion:no-preference){{.bio{{animation:unlock .25s {delay}s both}}}}</style>'
-    body += f'<g class="bio"><rect x="15" y="85" width="925" height="{h-105}" fill="#100923"/>'
     body += label(30,125,'INTRO UNLOCKED','#75ffdc',23,'letter-spacing="3"')
     for i,line in enumerate(lines):
         body += label(30,169+i*39,line,'#f0ecff',30)
-    return svg('Rock, paper, scissors · '+HANDS[pick],h,'#100923',body+'</g>')
+    return svg('Rock, paper, scissors · '+HANDS[pick],156+len(lines)*39,'#100923',body)
 
 
 def availability(goal, hobbies):
