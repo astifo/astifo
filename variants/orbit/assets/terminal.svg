@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="744" viewBox="0 0 960 744">
+<title>0ff5cr!pt@astifo:~$ whoami · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · 0ff5cr!pt@astifo:~$ exit · Logged out. Scout still on patrol.</title>
+<style>
+text{font-family:Consolas,"Liberation Mono",monospace}
+.name{font:900 italic 142px Arial,"Liberation Sans",sans-serif;letter-spacing:-9px}
+@media (prefers-reduced-motion:no-preference){
+.flow{animation:drift 12s linear infinite}
+.snake{animation:crawl 40s linear infinite}
+@keyframes crawl{to{stroke-dashoffset:-6400}}
+@keyframes drift{to{stroke-dashoffset:-320}}
+}
+</style>
+<rect width="960" height="744" rx="20" fill="#0b0917"/>
+<style>
+    @media(prefers-reduced-motion:no-preference){
+      .typing{animation:uncover .65s steps(6) both}
+      .reply{animation:show .15s .72s both}
+      .logout{animation:show .15s 1.8s both}
+      @keyframes uncover{from{transform:translateX(0)}to{transform:translateX(130px)}}
+      @keyframes show{from{opacity:0}to{opacity:1}}
+    }
+    </style>
+    <path d="M0 46V20Q0 0 20 0H940Q960 0 960 20V46Z" fill="#251937"/>
+    <circle cx="29" cy="23" r="7" fill="#ff687e"/><circle cx="54" cy="23" r="7" fill="#ffd676"/>
+    <circle cx="79" cy="23" r="7" fill="#4bf4bd"/>
+    <text x="480" y="30" fill="#d3c0ff" font-size="20" text-anchor="middle">astifo · bash</text><text x="28" y="90" fill="#7bfbe1" font-size="27" >0ff5cr!pt@astifo:~$</text><text x="355" y="90" fill="#ffda88" font-size="27" >whoami</text><rect class="typing" x="352" y="65" width="118" height="32" fill="#0b0917" style="animation-delay:0s" transform="translate(130 0)"/><g class="reply"><text x="28" y="137" fill="#c4a2ff" font-size="26" >name</text><text x="192" y="137" fill="#8b78ae" font-size="26" >:</text><text x="224" y="137" fill="#eae5ff" font-size="26" >Rajesh B</text><text x="28" y="169" fill="#c4a2ff" font-size="26" >alias</text><text x="192" y="169" fill="#8b78ae" font-size="26" >:</text><text x="224" y="169" fill="#eae5ff" font-size="26" >Astifo</text><text x="28" y="201" fill="#c4a2ff" font-size="26" >role</text><text x="192" y="201" fill="#8b78ae" font-size="26" >:</text><text x="224" y="201" fill="#eae5ff" font-size="26" ></text><text x="224" y="233" fill="#eae5ff" font-size="26" >- Ethical Hacker</text><text x="224" y="265" fill="#eae5ff" font-size="26" >- Vulnerability &amp; Bug Hunter</text><text x="224" y="297" fill="#eae5ff" font-size="26" >- Developer</text><text x="224" y="329" fill="#eae5ff" font-size="26" >- AI Explorer</text><text x="28" y="361" fill="#c4a2ff" font-size="26" >studying</text><text x="192" y="361" fill="#8b78ae" font-size="26" >:</text><text x="224" y="361" fill="#eae5ff" font-size="26" >B.Tech CSE (Cybersecurity)</text><text x="28" y="393" fill="#c4a2ff" font-size="26" >campus</text><text x="192" y="393" fill="#8b78ae" font-size="26" >:</text><text x="224" y="393" fill="#eae5ff" font-size="26" >VIT Chennai</text><text x="28" y="425" fill="#c4a2ff" font-size="26" >focus</text><text x="192" y="425" fill="#8b78ae" font-size="26" >:</text><text x="224" y="425" fill="#eae5ff" font-size="26" ></text><text x="224" y="457" fill="#eae5ff" font-size="26" >- Digital forensics &amp; network defense</text><text x="224" y="489" fill="#eae5ff" font-size="26" >- Windows telemetry &amp; malware analysis</text><text x="224" y="521" fill="#eae5ff" font-size="26" >- Graph neural networks</text><text x="28" y="553" fill="#c4a2ff" font-size="26" >project</text><text x="192" y="553" fill="#8b78ae" font-size="26" >:</text><text x="224" y="553" fill="#eae5ff" font-size="26" >GraphVerse</text><text x="28" y="585" fill="#c4a2ff" font-size="26" >offscreen</text><text x="192" y="585" fill="#8b78ae" font-size="26" >:</text><text x="224" y="585" fill="#eae5ff" font-size="26" >Editing &amp; digital design</text><text x="28" y="617" fill="#c4a2ff" font-size="26" >motto</text><text x="192" y="617" fill="#8b78ae" font-size="26" >:</text><text x="224" y="617" fill="#eae5ff" font-size="26" >&quot;Hack Never Says Me Bye&quot;</text></g><g class="reply"><text x="28" y="670" fill="#7bfbe1" font-size="27" >0ff5cr!pt@astifo:~$</text><text x="355" y="670" fill="#ffda88" font-size="27" >exit</text><rect class="typing" x="352" y="645" width="118" height="32" fill="#0b0917" style="animation-delay:1.05s" transform="translate(130 0)"/></g><text x="28" y="714" fill="#ff9aaa" font-size="26" class="logout">Logged out. Scout still on patrol.</text>
+</svg>

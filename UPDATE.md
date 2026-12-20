@@ -36,4 +36,6 @@ The calendar shows 26 weeks. Streaks count consecutive calendar days with contri
 
 The workbench uses detected languages and graph dependencies alongside additional_stack. Logo paths come from [Simple Icons](https://github.com/simple-icons/simple-icons) under [CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). NetworkX, PyG and PyVis use custom graph symbols. Logos belong to their respective owners.
 
-Scout chase runs on GitHub Pages from main /docs. The README uses the automatic patrol and links to the game. Its local board.svg provides a fallback and the page reads the latest public activity SVG for tile colors. Move the pointer, drag, or press arrow keys over the board to play. Escape returns to patrol. A reduced-motion preference starts the game paused.
+The inline map animates automatically. GitHub does not pass cursor coordinates to embedded images. The earlier standalone game in docs is independent of the profile. In the README, tap the banner to reveal the terminal, then tap again to close. Choose rock to reveal the intro.
+
+The fixed artwork in scripts/lettering.json uses outlines for the motto in [Rubik Glitch](https://fonts.google.com/specimen/Rubik+Glitch), the alias in [Gafata](https://fonts.google.com/specimen/Gafata), and the personal signature in [Hugh is Life Personal Use by Billy Argel](https://www.1001fonts.com/hugh-is-life-personal-use-font.html). No font files are required at runtime.

@@ -1,6 +1,16 @@
 """Local SVG artwork. No external resources or scripts."""
 from math import cos, sin, pi
 from html import escape
+import json
+from pathlib import Path
+
+LETTERING = json.loads(Path(__file__).with_name('lettering.json').read_text())
+
+
+def lettering(font, x, y, width, color, attr=''):
+    d,(left,top,right,_) = LETTERING[font]
+    return (f'<path fill="{color}" transform="translate({x} {y}) scale({width/(right-left):.7f}) '
+            f'translate({-left} {-top})" {attr} d="{d}"/>')
 
 THEMES = {
     'orbit': ('#65ffce', '#006954'),
@@ -148,7 +158,10 @@ PILOT = """
  .blink{animation:blink 5s infinite}
  .spark{animation:pulse 2s ease-in-out infinite alternate}
  .glitch{animation:split 2s steps(1) infinite}
- .ink{animation:shoot 5s linear infinite}
+ .ink{animation:trace 2s linear infinite}
+ @keyframes trace{to{stroke-dashoffset:-300}}
+ .signal{animation:signal 2s ease-in-out infinite}
+ @keyframes signal{50%{opacity:.5;transform:translateY(-2px)}}
  .comet{animation:shoot 8s linear infinite}
  @keyframes shoot{to{stroke-dashoffset:-1800}}
  @keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
@@ -174,12 +187,12 @@ SIGNATURE = (
     'C499 66 517 169 409 211C333 245 322 157 498 127'
 )
 ALIAS = (
-    'M3 31L12 7L24 42M3 26L20 25 '
+    'M3 31L12 7L24 48M3 26L20 25 '
     'M47 10Q29 7 33 16C34 21 50 20 48 26Q47 31 30 30 '
     'M55 1L77 5M65 4L67 34 M82 13L84 35 '
     'M94 34L92 11L119 11M89 21L108 22 '
     'M139 12C125 11 116 34 133 34C150 34 155 12 139 12Z '
-    'M3 48Q70 45 149 46'
+    'M3 48L17 47.5 M31 47Q82 45 149 46'
 )
 
 
@@ -227,13 +240,11 @@ def neon(dark):
     body += '<g transform="translate(807 334) scale(.8)" stroke-linecap="round" stroke-linejoin="round">'
     body += path(ALIAS,'#ff3521',7,'filter="url(#glow)"') + path(ALIAS,'url(#ember)',4.1)
     body += path(ALIAS,'#ff432c',3.5,'class="glitch" opacity="0"')+'</g>'
-    body += '<g transform="translate(60 294) skewX(-12)" style="font-weight:900;letter-spacing:.6px">'
-    for y,color in [(3,'#b53b63'),(0,'#ffe591')]:
-        body += label(0,y,'Hack Never Says Me Bye',color,36,'style="font-family:Arial Black,Arial,sans-serif"')
-    body += '</g>'
-    body += '<rect x="418" y="344" width="145" height="34" rx="7" fill="#270b21" stroke="#a02c43"/>'
-    body += label(490,368,'0ff5cr!pt','#ff7277',22,'text-anchor="middle" font-weight="bold"')
-    body += label(46,370,'[ + ]  OPEN TERMINAL','#94fff2',20,'letter-spacing="2"')
+    body += '<defs>'+lettering('RubikGlitch',48,276,506,'currentColor','id="motto"')+'</defs>'
+    body += '<use href="#motto" y="3" color="#b03366"/><use href="#motto" color="#ffe491"/>'
+    body += '<g class="signal">'+lettering('Gafata',432,346,116,'#ff4258','filter="url(#glow)" opacity=".55"')
+    body += lettering('Gafata',432,346,116,'#ff8990')+'</g>'
+    body += label(46,370,'[ + ]  JACK IN','#94fff2',22,'letter-spacing="2"')
     return svg('Rajesh B · Astifo — Hack Never Says Me Bye',396,'#100923' if dark else '#53298d',body)
 
 
@@ -256,7 +267,7 @@ def heatmap(weeks, dark):
         for j,day in enumerate(week['contributionDays']):
             x,y = 42+i*35,38+32*j
             count = day['contributionCount']
-            body += (f'<rect x="{x-14}" y="{y-13}" width="28" height="26" rx="6" fill="{colors[min(5,count.bit_length())]}">'
+            body += (f'<rect x="{x-12}" y="{y-12}" width="24" height="24" rx="5" fill="{colors[min(5,count.bit_length())]}">'
                      f'<title>{day["date"]} · {count}</title></rect>')
             column.append((x,y))
         route.extend(column[::-1] if i%2 else column)
@@ -270,6 +281,12 @@ def heatmap(weeks, dark):
     body += ('<style>.train{display:none}@media (prefers-reduced-motion:no-preference){'
              '.train{display:inline;animation:flight 52s linear infinite}'
              '@keyframes flight{'+''.join(frames)+'100%{transform:translate(42px,38px)}}}</style>')
+    # Clip a moving pool of light to the tiles, synchronized with the pilot.
+    body += '<defs><clipPath id="cells">'+''.join(
+        f'<rect x="{x-12}" y="{y-12}" width="24" height="24" rx="5"/>' for x,y in route)
+    body += ('</clipPath><radialGradient id="pool"><stop stop-color="#8ffff8" stop-opacity=".94"/>'
+             '<stop offset="1" stop-color="#60eaff" stop-opacity="0"/></radialGradient></defs>'
+             '<g clip-path="url(#cells)"><circle class="train" r="67" fill="url(#pool)" style="animation-delay:-6s"/></g>')
     for i in range(10,0,-1):
         body += f'<circle class="train" r="{12-i}" fill="{["#fff2b4","#5ffff0","#ff90dc"][i//4]}" style="animation-delay:{i*.132-6:.3f}s"/>'
     body += '<g class="train" style="animation-delay:-6s"><g transform="scale(.203)"><use href="#pilot"/></g></g>'
@@ -326,15 +343,21 @@ def contact_icon(network):
 
 
 def signoff():
-    # Connected pen strokes spell Astifo, with a long crossbar on the t.
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="286" height="60" viewBox="0 0 286 60">
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="320" height="78" viewBox="0 0 320 78">
 <title>Made with 🤍 by Astifo</title>
-<rect x="1" y="3" width="284" height="54" rx="27" fill="#170e31"/>
-<text x="21" y="36" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#eadbff">Made with 🤍 by</text>
-<g transform="translate(168 7) scale(.89 1) skewX(-10)" fill="none" stroke="#e2baff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-<path d="M0 38Q11 32 24 3L23 40M5 30L37 23M40 19C28 19 48 35 33 35Q27 34 49 22M52 7Q40 52 63 22M34 16L76 13M63 22Q58 41 76 24M65 12l.3 -.6M75 39C73 4 94 -8 83 12L75 22Q93 51 76 39M70 24L96 20M102 22C94 15 87 37 98 33Q107 27 102 22Q108 28 116 23"/>
-</g></svg>
-"""
+<defs>
+ <filter id="aura" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="5"/></filter>
+ <path id="heart" d="M130 51C101 32 122 22 130 33C138 22 159 32 130 51Z" fill="white"/>
+</defs>
+<style>@media(prefers-reduced-motion:no-preference){.halo{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5;transform:translateY(-3px)}}}</style>
+<rect x="1" y="3" width="318" height="72" rx="36" fill="#170e31"/>
+<g font-size="18" font-family="Georgia,serif" font-style="italic" fill="#eadbff">
+<text x="20" y="45">Made with</text><text x="157" y="45">by</text></g>
+<g class="halo"><ellipse cx="130" cy="22" rx="10" ry="3" stroke="#fff1ac" stroke-width="1.6" fill="none"/>
+<use href="#heart" filter="url(#aura)"/><use href="#heart"/></g>
+""" + lettering('Hugh',191,10,109,'#edd4ff')+'</svg>\n'
+
 
 def scanner():
     return """<svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 36 32">
@@ -345,3 +368,42 @@ def scanner():
 <g><circle cx="18" cy="16" r="5" fill="#80fff5"/><circle cx="18" cy="16" r="2.5" fill="#190d35"/></g>
 </svg>
 """
+
+
+
+def terminal(role, project):
+    lines = [('name','Rajesh B'),('alias','Astifo'),('role','')]
+    lines.extend(('',part) for part in role.split(' · '))
+    lines += [('studying','B.Tech CSE (Cybersecurity)'),('campus','VIT Chennai'),
+              ('focus',''),('','Digital forensics & network defense'),
+              ('','Windows telemetry & malware analysis'),('','Graph neural networks'),
+              ('project',project),('offscreen','Editing & digital design'),
+              ('motto','"Hack Never Says Me Bye"')]
+    h = 232+len(lines)*32
+    body = """<style>
+    @media(prefers-reduced-motion:no-preference){
+      .typing{animation:uncover .65s steps(6) both}
+      .reply{animation:show .15s .72s both}
+      .logout{animation:show .15s 1.8s both}
+      @keyframes uncover{from{transform:translateX(0)}to{transform:translateX(130px)}}
+      @keyframes show{from{opacity:0}to{opacity:1}}
+    }
+    </style>
+    <path d="M0 46V20Q0 0 20 0H940Q960 0 960 20V46Z" fill="#251937"/>
+    <circle cx="29" cy="23" r="7" fill="#ff687e"/><circle cx="54" cy="23" r="7" fill="#ffd676"/>
+    <circle cx="79" cy="23" r="7" fill="#4bf4bd"/>
+    <text x="480" y="30" fill="#d3c0ff" font-size="20" text-anchor="middle">astifo · bash</text>"""
+    def command(y,cmd,delay):
+        return (label(28,y,'0ff5cr!pt@astifo:~$', '#7bfbe1',27)+label(355,y,cmd,'#ffda88',27)+
+                f'<rect class="typing" x="352" y="{y-25}" width="118" height="32" fill="#0b0917" '
+                f'style="animation-delay:{delay}s" transform="translate(130 0)"/>')
+    body += command(90,'whoami',0)+'<g class="reply">'
+    for i,(key,value) in enumerate(lines):
+        y = 137+32*i
+        if key:
+            body += label(28,y,key,'#c4a2ff',26)+label(192,y,':','#8b78ae',26)
+        text = value if key else '- '+value
+        body += label(224,y,text,'#eae5ff',min(26,1150//max(1,len(text))))
+    body += '</g><g class="reply">'+command(h-74,'exit',1.05)+'</g>'
+    body += label(28,h-30,'Logged out. Scout still on patrol.','#ff9aaa',26,'class="logout"')
+    return svg('0ff5cr!pt@astifo:~$ whoami · '+role+' · 0ff5cr!pt@astifo:~$ exit · Logged out. Scout still on patrol.',h,'#0b0917',body)

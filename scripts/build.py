@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
-from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks
+from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks, terminal
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT/'profile.config.json').read_text(encoding='utf8'))
@@ -66,8 +66,8 @@ def collect():
 
 def picture(name, alt):
     return f'''<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg?v=2">
-  <img src="assets/{name}-light.svg?v=2" width="100%" alt="{escape(alt,quote=True)}">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg?v=3">
+  <img src="assets/{name}-light.svg?v=3" width="100%" alt="{escape(alt,quote=True)}">
 </picture>'''
 
 
@@ -75,35 +75,11 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     li = CFG['linkedin']
     def link(n):
         return f"[{CFG['projects'].get(n,{}).get('title',n)}]({URL}/{n})"
-    hero_image = picture('hero','Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.')
-    roles = '\n  - '.join((li['headline'] or CFG['role']).split(' · '))
+    hero_image = picture('hero','Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.')
     intro = f'''<details>
 <summary>{hero_image}</summary>
 
-```yaml
-0ff5cr!pt@astifo:~$ whoami
-
-name      : Rajesh B
-alias     : Astifo
-role      :
-  - {roles}
-studying  : B.Tech CSE (Cybersecurity)
-campus    : VIT Chennai
-focus     :
-  - Digital forensics & network defense
-  - Windows telemetry & malware analysis
-  - Graph neural networks
-project   : {CFG['projects'].get(names[0],{}).get('title',names[0])}
-offscreen : Editing & digital design
-motto     : "Hack Never Says Me Bye"
-```
-
-**`$ ls projects/`** &nbsp; {" · ".join(link(n) for n in names)}
-
-```console
-0ff5cr!pt@astifo:~$ exit
-Logged out. Scout still on patrol.
-```
+<img width="100%" src="assets/terminal.svg" alt="0ff5cr!pt@astifo:~$ whoami · Rajesh B, Astifo · {escape(li['headline'] or CFG['role'])} · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt@astifo:~$ exit · Logged out. Scout still on patrol.">
 
 <sub>Click the banner again to close the terminal.</sub>
 
@@ -114,11 +90,11 @@ Logged out. Scout still on patrol.
 </p>
 
 <p align="center">
-  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=2" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
+  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=3" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=2" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
+  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=3" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
   &nbsp;
-  <a href="{URL}"><img src="assets/scanner.svg?v=2" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
+  <a href="{URL}"><img src="assets/scanner.svg?v=3" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>'''
     if CFG['links']:
         intro += '\n\n'+' · '.join(f'[{k}]({v})' for k,v in CFG['links'].items())
@@ -126,26 +102,26 @@ Logged out. Scout still on patrol.
 
 ### 🎮 &nbsp; Unlock my intro
 
-The scout found one broken pattern. **Open the odd row.**
+**Rock, paper, scissors!** The scout picked ✂️ scissors. Tap your move.
 
 <details>
-<summary><code>01 ▸  ◆ ◇ ◆ ◇ ◆ ◇</code></summary>
+<summary>✊ &nbsp; Rock</summary>
 
-`↻` Still alternating. Try another row.
-
-</details>
-<details>
-<summary><code>02 ▸  ◆ ◇ ◆ ◆ ◇ ◆</code></summary>
-
-`✓ ACCESS GRANTED`
+`YOU WIN` &nbsp; Rock beats scissors.
 
 {li['about'] or CFG['about']}
 
 </details>
 <details>
-<summary><code>03 ▸  ◇ ◆ ◇ ◆ ◇ ◆</code></summary>
+<summary>✋ &nbsp; Paper</summary>
 
-`↻` This one alternates too. Look for two filled diamonds together.
+✂️ Snip! Try rock.
+
+</details>
+<details>
+<summary>✌️ &nbsp; Scissors</summary>
+
+A tie! Try rock.
 
 </details>'''
     if CFG['now'] or CFG['learning']:
@@ -163,9 +139,6 @@ The scout found one broken pattern. **Open the odd row.**
     current,best,active = streaks(weeks)
     alt = f'Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
     stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
-    if theme == 'echo':
-        stats = ('## 🟣 &nbsp; Activity\n\n<p><a href="https://astifo.github.io/astifo/">'+picture('activity',alt)+
-                 '</a></p>\n\n[Play chase ↗](https://astifo.github.io/astifo/) · Move your pointer or drag across the grid.')
     if theme != 'echo':
         stats += '\n\n'+alt
     sections = [intro,projects,stats,kit]
@@ -177,7 +150,7 @@ The scout found one broken pattern. **Open the odd row.**
                 extra.append(source[k] if k in ('goal','hobbies') else f'**{k.capitalize()}**  {source[k]}')
     if extra:
         sections.append('## 🌙 &nbsp; Off script\n\n'+'\n\n'.join(extra))
-    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=2" width="260" alt="Made with 🤍 by Astifo"></a></p>')
+    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=3" width="300" alt="Made with 🤍 by Astifo"></a></p>')
     return '\n\n'.join(sections)+'\n'
 
 
@@ -190,6 +163,9 @@ def main():
     for theme in THEMES:
         folder = ROOT/'variants'/theme
         outputs[folder/'README.md'] = readme(theme,*data)
+        first = data[1][0]
+        project = CFG['projects'].get(first,{}).get('title',first)
+        outputs[folder/'assets/terminal.svg'] = terminal(CFG['linkedin']['headline'] or CFG['role'], project)
         outputs[folder/'assets/linkedin.svg'] = contact_icon('LinkedIn')
         outputs[folder/'assets/email.svg'] = contact_icon('Email')
         outputs[folder/'assets/signoff.svg'] = signoff()
