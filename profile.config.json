@@ -1,7 +1,7 @@
 {
-  "theme": "orbit",
-  "role": "Ethical hacker",
-  "about": "A process exits. What did it leave behind? I build graphs from Windows snapshots and ransomware traces to find out.",
+  "theme": "echo",
+  "role": "Ethical Hacker · Vulnerability & Bug Hunter · Developer · AI Explorer",
+  "about": "I’m Rajesh B, aka **Astifo**. I study Computer Science with a cybersecurity specialization at VIT Chennai.\n\nA process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs so I can follow the connections.",
   "stack": {},
   "now": "",
   "learning": "",
@@ -31,12 +31,20 @@
     "certifications": "",
     "projects": ""
   },
-  "hobbies": "",
+  "hobbies": "Editing and digital design.",
   "quotes": "",
   "music": "",
   "games": "",
   "philosophy": "",
   "humor": "",
   "goal": "",
-  "links": {}
+  "links": {},
+  "additional_stack": {
+    "Web": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Express"
+    ]
+  }
 }

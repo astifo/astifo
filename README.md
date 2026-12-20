@@ -1,12 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Astifo / 0ff5cr!pt — Hack Never Says Me Bye">
+  <img src="assets/hero-light.svg" width="100%" alt="Rajesh B · Astifo / 0ff5cr!pt — Hack Never Says Me Bye">
 </picture>
 
-**Ethical hacker**  ·  [LinkedIn](https://www.linkedin.com/in/rajeshb-astifo/)  ·  [Repositories](https://github.com/astifo?tab=repositories)
+**Ethical Hacker · Vulnerability & Bug Hunter · Developer · AI Explorer**
+
+[LinkedIn](https://www.linkedin.com/in/rajeshb-astifo/)  ·  [Repositories](https://github.com/astifo?tab=repositories)
 
 <!-- Replace when details arrive: manual bio -->
-A process exits. What did it leave behind? I build graphs from Windows snapshots and ransomware traces to find out.
+I’m Rajesh B, aka **Astifo**. I study Computer Science with a cybersecurity specialization at VIT Chennai.
+
+A process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs so I can follow the connections.
 
 ## Follow the trace
 
@@ -19,24 +23,25 @@ Explore ransomware traces in 3D and train a graph neural network on the same dat
 `03`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
 Why does a Windows Defender race condition behave differently from one machine to the next?
 
-## Toolkit
-
-**Code**  `C++` `Python`<br>
-**Graphs**  `NetworkX` `PyG` `PyVis`<br>
-**Build**  `CMake`
-
 ## Activity
 
 Latest push · [GraphVerse](https://github.com/astifo/graph_conversion) · 2026-10-14
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="100%" alt="290 contributions over 26 weeks. Darker or brighter cells indicate more activity.">
+  <img src="assets/activity-light.svg" width="100%" alt="290 contributions in 26 weeks. Taller tiles show more contributions.">
 </picture>
 
 **290 contributions** · 26 weeks to 20 Dec<br>
 Featured code by bytes<br>
 C++ 96.4% · Python 3.4% · JavaScript 0.1%
+
+## Toolkit
+
+**Code**  `C++` `Python`<br>
+**Graphs**  `NetworkX` `PyG` `PyVis`<br>
+**Build**  `CMake`<br>
+**Web**  `TypeScript` `React` `Next.js` `Express`
 
 <details>
 <summary><code>$ exit</code></summary>
@@ -47,6 +52,10 @@ exit: 1 job still running
 ```
 
 </details>
+
+## Beyond the trace
+
+**Hobbies**  Editing and digital design.
 
 <!-- LATER:learning,linkedin,personal,links,pins -->
 

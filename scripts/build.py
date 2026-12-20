@@ -77,8 +77,8 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     contact = f"[LinkedIn]({li['url']})  ·  [Repositories]({URL}?tab=repositories)"
     for k,v in CFG['links'].items():
         contact += f'  ·  [{k}]({v})'
-    intro = picture('hero','Astifo / 0ff5cr!pt — Hack Never Says Me Bye')
-    intro += f"\n\n**{li['headline'] or CFG['role']}**  ·  {contact}"
+    intro = picture('hero','Rajesh B · Astifo / 0ff5cr!pt — Hack Never Says Me Bye')
+    intro += f"\n\n**{li['headline'] or CFG['role']}**\n\n{contact}"
     intro += '\n\n<!-- Replace when details arrive: manual bio -->\n'+(li['about'] or CFG['about'])
     projects = '## Follow the trace'
     for i,n in enumerate(names,1):
@@ -87,6 +87,8 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
         if blurb:
             projects += '<br>\n'+re.sub(r'[\[\]<>!*_`\\]', '', blurb.replace('\n',' '))
     kit = '## Toolkit\n\n'+'<br>\n'.join('**'+k+'**  '+ ' '.join(f'`{v}`' for v in vs) for k,vs in stack.items())
+    if CFG.get('additional_stack') and not CFG['stack']:
+        kit += ''.join('<br>\n**'+k+'**  '+' '.join(f'`{v}`' for v in vs) for k,vs in CFG['additional_stack'].items())
     now = CFG['now'] or f"Latest push · {link(newest)} · {repos[newest]['pushed_at'][:10]}"
     if CFG['learning']:
         now += '<br>\nLearning · '+CFG['learning']
@@ -95,7 +97,9 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     for n,v in langs.most_common(3):
         pct = 100*v/sum(langs.values())
         shares.append(f'{escape(n)} {pct:.1f}%')
-    alt = f'{count} contributions over 26 weeks. Darker or brighter cells indicate more activity.'
+    alt = f'{count} contributions over 26 weeks. More saturated cells indicate more activity.'
+    if theme == 'echo':
+        alt = f'{count} contributions in 26 weeks. Taller tiles show more contributions.'
     stats = ('## Activity\n\n'+now+'\n\n'+picture('activity',alt)+
              f'\n\n**{count} contributions** · 26 weeks to '+date.fromisoformat(weeks[-1]['contributionDays'][-1]['date']).strftime('%d %b')+
              '<br>\nFeatured code by bytes<br>\n'+' · '.join(shares))
@@ -115,7 +119,7 @@ exit: 1 job still running
             if source[k]:
                 extra.append(f'**{k.capitalize()}**  {source[k]}')
     sections = {'orbit':[projects,kit,stats,egg], 'shell':[egg,kit,projects,stats],
-                'echo':[stats,projects,kit,egg]}[theme]
+                'echo':[projects,stats,kit,egg]}[theme]
     if extra:
         sections.append('## Beyond the trace\n\n'+'\n\n'.join(extra))
     sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n**0ff5cr!pt**  /  [LinkedIn]('+li['url']+')')
@@ -128,12 +132,14 @@ def main():
     data = collect()
     outputs = {}
     for theme in THEMES:
-        folder = ROOT if theme==CFG['theme'] else ROOT/'variants'/theme
+        folder = ROOT/'variants'/theme
         outputs[folder/'README.md'] = readme(theme,*data)
         for mode in ['light','dark']:
             dark = mode=='dark'
             outputs[folder/f'assets/hero-{mode}.svg'] = hero(theme,dark)
             outputs[folder/f'assets/activity-{mode}.svg'] = metrics(theme,dark,data[-1])
+    selected = ROOT/'variants'/CFG['theme']
+    outputs.update({ROOT/file.relative_to(selected): body for file,body in outputs.items() if file.is_relative_to(selected)})
     for file,body in outputs.items():
         if file.suffix=='.svg':
             ElementTree.fromstring(body)

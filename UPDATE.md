@@ -13,9 +13,10 @@ Edit [profile.config.json](profile.config.json) on main, change a value inside t
 
 | Field | Example and placement |
 |---|---|
-| theme | "orbit", "shell" or "echo" selects the root and builds the other two in variants. After switching, an old variant folder of the selected theme can remain as a snapshot. |
+| theme | "orbit", "shell" or "echo" selects the root and keeps all three designs current in variants. Echo is the purple tile design. |
 | role, about | "Ethical hacker" and "I turn traces into graphs." set the title and intro. |
 | stack | {"Code":["Python","C++"],"Graphs":["NetworkX"]} replaces all groups. {} restores automatic groups. |
+| additional_stack | {"Web":["React"]} adds manual tools alongside the automatic groups. Only public GitHub data is queried. |
 | now, learning | "Revisiting GraphVerse" replaces latest push. "Graph classification" adds a learning line. |
 | pin, hide | ["Malware_Analysis","graph_conversion"] orders projects first. ["RoguePlanet"] excludes a project from automatic selection. Do not pin and hide the same name. |
 | projects | {"graph_conversion":{"title":"GraphVerse","blurb":"Explore a Windows snapshot."}} customizes the label and sentence. Keys match repository case. |
@@ -28,4 +29,4 @@ Edit [profile.config.json](profile.config.json) on main, change a value inside t
 | goal | "Open to research collaborations" adds a public goal. |
 | links | {"Portfolio":"https://example.org","X":"https://x.com/example","Email":"mailto:me@example.org","Blog":"https://example.org/blog"} adds links beside the role. |
 
-Automatic order is pins, featured topic, then newest push, filling three places or more if pinned. Only public, unarchived originals are eligible. Zero-size entries need a pin or featured topic. The latest push uses eligible projects regardless of order. Language shares count GitHub Linguist bytes across selected projects, including bundled code. The biggest three are shown. The toolkit filters build files and bundled JS for the initial lineup and checks the graph dependencies in requirements.txt. PyG means PyTorch Geometric. The calendar uses the 26 most recent GitHub calendar columns including the current partial week. Counts can vary with the visibility of the token. The moving trail is decoration, not another measure.
+Automatic order is pins, featured topic, then newest push, filling three places or more if pinned. Only public, unarchived originals are eligible. Zero-size entries need a pin or featured topic. The latest push uses eligible projects regardless of order. Language shares count GitHub Linguist bytes across selected projects, including bundled code. The biggest three are shown. The toolkit filters build files and bundled JS for the initial lineup and checks the graph dependencies in requirements.txt. PyG means PyTorch Geometric. The calendar uses the 26 most recent GitHub calendar columns including the current partial week. Counts can vary with the visibility of the token. Echo tiles represent 0, 1, 2–3, 4–7, 8–15 and 16+ contributions. The bots and name lettering are decorative.
