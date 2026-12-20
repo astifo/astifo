@@ -1,7 +1,7 @@
 {
   "theme": "echo",
   "role": "Ethical Hacker · Vulnerability & Bug Hunter · Developer · AI Explorer",
-  "about": "I’m Rajesh B, aka **Astifo**. I study Computer Science with a cybersecurity specialization at VIT Chennai.\n\nA process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs so I can follow the connections.",
+  "about": "I’m **Rajesh B** (Astifo), a B.Tech student in Computer Science and Engineering specializing in cybersecurity at **VIT Chennai**.\n\nA process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs. I’m especially interested in digital forensics, network defense, and how design decisions turn into vulnerabilities.",
   "stack": {},
   "now": "",
   "learning": "",
@@ -31,13 +31,13 @@
     "certifications": "",
     "projects": ""
   },
-  "hobbies": "Editing and digital design.",
+  "hobbies": "Editing and digital design",
   "quotes": "",
   "music": "",
   "games": "",
   "philosophy": "",
   "humor": "",
-  "goal": "",
+  "goal": "I’d love to team up on security research and hackathons.",
   "links": {},
   "additional_stack": {
     "Web": [

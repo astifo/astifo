@@ -99,10 +99,11 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
         shares.append(f'{escape(n)} {pct:.1f}%')
     alt = f'{count} contributions over 26 weeks. More saturated cells indicate more activity.'
     if theme == 'echo':
-        alt = f'{count} contributions in 26 weeks. Taller tiles show more contributions.'
-    stats = ('## Activity\n\n'+now+'\n\n'+picture('activity',alt)+
+        alt = f'{count} contributions in 26 weeks. A scout traces the busiest day of each week.'
+    caption = '\n\n<sub>The scout follows each week’s busiest day. Gold marks 16+ contributions.</sub>' if theme == 'echo' else ''
+    stats = ('## Activity\n\n'+now+'\n\n'+picture('activity',alt)+caption+
              f'\n\n**{count} contributions** · 26 weeks to '+date.fromisoformat(weeks[-1]['contributionDays'][-1]['date']).strftime('%d %b')+
-             '<br>\nFeatured code by bytes<br>\n'+' · '.join(shares))
+             '<br>\nCode by language · featured projects<br>\n'+' · '.join(shares))
     egg = '''<details>
 <summary><code>$ exit</code></summary>
 

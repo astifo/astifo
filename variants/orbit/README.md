@@ -8,9 +8,9 @@
 [LinkedIn](https://www.linkedin.com/in/rajeshb-astifo/)  ·  [Repositories](https://github.com/astifo?tab=repositories)
 
 <!-- Replace when details arrive: manual bio -->
-I’m Rajesh B, aka **Astifo**. I study Computer Science with a cybersecurity specialization at VIT Chennai.
+I’m **Rajesh B** (Astifo), a B.Tech student in Computer Science and Engineering specializing in cybersecurity at **VIT Chennai**.
 
-A process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs so I can follow the connections.
+A process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs. I’m especially interested in digital forensics, network defense, and how design decisions turn into vulnerabilities.
 
 ## Follow the trace
 
@@ -40,7 +40,7 @@ Latest push · [GraphVerse](https://github.com/astifo/graph_conversion) · 2026-
 </picture>
 
 **291 contributions** · 26 weeks to 20 Dec<br>
-Featured code by bytes<br>
+Code by language · featured projects<br>
 C++ 96.4% · Python 3.4% · JavaScript 0.1%
 
 <details>
@@ -55,7 +55,9 @@ exit: 1 job still running
 
 ## Beyond the trace
 
-**Hobbies**  Editing and digital design.
+**Goal**  I’d love to team up on security research and hackathons.
+
+**Hobbies**  Editing and digital design
 
 <!-- LATER:learning,linkedin,personal,links,pins -->
 
