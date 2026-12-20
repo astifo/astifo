@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
-from art import THEMES, hero, metrics
+from art import THEMES, hero, metrics, arsenal, linkedin, streaks
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT/'profile.config.json').read_text(encoding='utf8'))
@@ -57,9 +57,10 @@ def collect():
     if 'CMake' in langs:
         stack['Build'] = ['CMake']
     q = 'query {user(login:"astifo"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'
-    weeks = api('graphql','-f','query='+q)['data']['user']['contributionsCollection']['contributionCalendar']['weeks'][-26:]
-    if len(weeks)!=26 or not all(w['contributionDays'] for w in weeks):
+    weeks = api('graphql','-f','query='+q)['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+    if sum(len(w["contributionDays"]) for w in weeks)<365 or not all(w['contributionDays'] for w in weeks):
         raise ValueError('Incomplete calendar')
+    stack.update(CFG.get('additional_stack',{}))
     return repos, names, newest[0], langs, CFG['stack'] or stack, weeks
 
 
@@ -74,69 +75,90 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     li = CFG['linkedin']
     def link(n):
         return f"[{CFG['projects'].get(n,{}).get('title',n)}]({URL}/{n})"
-    contact = f"[LinkedIn]({li['url']})  ·  [Repositories]({URL}?tab=repositories)"
-    for k,v in CFG['links'].items():
-        contact += f'  ·  [{k}]({v})'
-    intro = picture('hero','Rajesh B · Astifo / 0ff5cr!pt — Hack Never Says Me Bye')
-    intro += f"\n\n**{li['headline'] or CFG['role']}**\n\n{contact}"
-    intro += '\n\n<!-- Replace when details arrive: manual bio -->\n'+(li['about'] or CFG['about'])
-    projects = '## Follow the trace'
-    for i,n in enumerate(names,1):
-        blurb = CFG['projects'].get(n,{}).get('blurb') or repos[n]['description']
-        projects += f'\n\n`0{i}`  **{link(n)}**'
-        if blurb:
-            projects += '<br>\n'+re.sub(r'[\[\]<>!*_`\\]', '', blurb.replace('\n',' '))
-    kit = '## Toolkit\n\n'+'<br>\n'.join('**'+k+'**  '+ ' '.join(f'`{v}`' for v in vs) for k,vs in stack.items())
-    if CFG.get('additional_stack') and not CFG['stack']:
-        kit += ''.join('<br>\n**'+k+'**  '+' '.join(f'`{v}`' for v in vs) for k,vs in CFG['additional_stack'].items())
-    now = CFG['now'] or f"Latest push · {link(newest)} · {repos[newest]['pushed_at'][:10]}"
-    if CFG['learning']:
-        now += '<br>\nLearning · '+CFG['learning']
-    count = sum(d['contributionCount'] for w in weeks for d in w['contributionDays'])
-    shares = []
-    for n,v in langs.most_common(3):
-        pct = 100*v/sum(langs.values())
-        shares.append(f'{escape(n)} {pct:.1f}%')
-    alt = f'{count} contributions over 26 weeks. More saturated cells indicate more activity.'
-    if theme == 'echo':
-        alt = f'{count} contributions in 26 weeks. A scout traces the busiest day of each week.'
-    caption = '\n\n<sub>The scout follows each week’s busiest day. Gold marks 16+ contributions.</sub>' if theme == 'echo' else ''
-    stats = ('## Activity\n\n'+now+'\n\n'+picture('activity',alt)+caption+
-             f'\n\n**{count} contributions** · 26 weeks to '+date.fromisoformat(weeks[-1]['contributionDays'][-1]['date']).strftime('%d %b')+
-             '<br>\nCode by language · featured projects<br>\n'+' · '.join(shares))
-    egg = '''<details>
-<summary><code>$ exit</code></summary>
+    hero_image = picture('hero','Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.')
+    intro = f'''<details>
+<summary>{hero_image}</summary>
+
+### `0ff5cr!pt@astifo:~$`
+
+<details>
+<summary><code>whoami</code></summary>
+
+Rajesh B · Astifo · VIT Chennai<br>
+{li['headline'] or CFG['role']}
+
+</details>
+
+<details>
+<summary><code>ls projects/</code></summary>
+
+{" · ".join(link(n) for n in names)}
+
+</details>
+
+<details>
+<summary><code>exit</code></summary>
 
 ```text
 exit: 1 job still running
 [1]  0ff5cr!pt   ↻   following the next edge
 ```
 
-</details>'''
+</details>
+</details>
+
+<p align="center">
+  <strong>{escape(li['headline'] or CFG['role'])}</strong>
+</p>
+
+<p align="center">
+  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg" height="38" alt="LinkedIn" align="middle"></a>
+  &nbsp;
+  <a href="{URL}"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="32" alt="Profile views" align="middle"></a>
+</p>'''
+    if CFG['links']:
+        intro += '\n\n'+' · '.join(f'[{k}]({v})' for k,v in CFG['links'].items())
+    intro += '\n\n'+(li['about'] or CFG['about'])
+    if CFG['now'] or CFG['learning']:
+        intro += '\n\n'+' · '.join(filter(None,[CFG['now'],CFG['learning']]))
+    projects = '## 🛰️ &nbsp; Follow the trace'
+    for i,n in enumerate(names,1):
+        blurb = CFG['projects'].get(n,{}).get('blurb') or repos[n]['description']
+        projects += f'\n\n`0{i}`  **{link(n)}**'
+        if blurb:
+            projects += '<br>\n'+re.sub(r'[\[\]<>!*_`\\]', '', blurb.replace('\n',' '))
+    kit = '## ⚡ &nbsp; Hacker’s workbench\n\n'+picture('tools',', '.join(v for vs in stack.values() for v in vs))
+    current,best,active = streaks(weeks)
+    alt = f'Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
+    stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
+    if theme != 'echo':
+        stats += '\n\n'+alt
+    sections = [intro,projects,stats,kit]
     extra = []
     for source,keys in [(li,['experience','education','skills','certifications','projects']),
                         (CFG,['goal','hobbies','music','games','philosophy','quotes','humor'])]:
         for k in keys:
             if source[k]:
-                extra.append(f'**{k.capitalize()}**  {source[k]}')
-    sections = {'orbit':[projects,kit,stats,egg], 'shell':[egg,kit,projects,stats],
-                'echo':[projects,stats,kit,egg]}[theme]
+                extra.append(source[k] if k in ('goal','hobbies') else f'**{k.capitalize()}**  {source[k]}')
     if extra:
-        sections.append('## Beyond the trace\n\n'+'\n\n'.join(extra))
-    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n**0ff5cr!pt**  /  [LinkedIn]('+li['url']+')')
-    return '\n\n'.join([intro]+sections)+'\n'
+        sections.append('## 🌙 &nbsp; Off script\n\n'+'\n\n'.join(extra))
+    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\nMade with 🤍 by [**Astifo**](https://github.com/astifo)')
+    return '\n\n'.join(sections)+'\n'
 
 
 def main():
     if CFG['theme'] not in THEMES:
         raise ValueError('Unknown theme')
     data = collect()
+    icons = json.loads((ROOT/'scripts/icons.json').read_text())
     outputs = {}
     for theme in THEMES:
         folder = ROOT/'variants'/theme
         outputs[folder/'README.md'] = readme(theme,*data)
+        outputs[folder/'assets/linkedin.svg'] = linkedin()
         for mode in ['light','dark']:
             dark = mode=='dark'
+            outputs[folder/f'assets/tools-{mode}.svg'] = arsenal(data[4],icons,dark)
             outputs[folder/f'assets/hero-{mode}.svg'] = hero(theme,dark)
             outputs[folder/f'assets/activity-{mode}.svg'] = metrics(theme,dark,data[-1])
     selected = ROOT/'variants'/CFG['theme']

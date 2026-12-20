@@ -2,7 +2,7 @@ name: Refresh profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 3 * * 2'
+    - cron: '23 3 * * *'
   push:
     branches: [main]
     paths: ['profile.config.json', 'scripts/**', '.github/workflows/profile.yml']
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-      - name: Generate profile, activity snake and language metrics
+      - name: Generate profile, activity trail and streaks
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/build.py

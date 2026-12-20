@@ -1,7 +1,7 @@
 {
   "theme": "echo",
   "role": "Ethical Hacker · Vulnerability & Bug Hunter · Developer · AI Explorer",
-  "about": "I’m **Rajesh B** (Astifo), a B.Tech student in Computer Science and Engineering specializing in cybersecurity at **VIT Chennai**.\n\nA process exits. What did it leave behind? I build tools that turn Windows snapshots and ransomware traces into graphs. I’m especially interested in digital forensics, network defense, and how design decisions turn into vulnerabilities.",
+  "about": "I’m **Rajesh B**, aka **Astifo**. I study Computer Science and Engineering with a cybersecurity specialization at **VIT Chennai**.\n\nA process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.",
   "stack": {},
   "now": "",
   "learning": "",
@@ -31,20 +31,26 @@
     "certifications": "",
     "projects": ""
   },
-  "hobbies": "Editing and digital design",
+  "hobbies": "Away from the terminal, I edit and design digital artwork.",
   "quotes": "",
   "music": "",
   "games": "",
   "philosophy": "",
   "humor": "",
-  "goal": "I’d love to team up on security research and hackathons.",
+  "goal": "I’m up for hackathons and research collaborations in digital forensics and network defense.",
   "links": {},
   "additional_stack": {
+    "ML": [
+      "PyTorch"
+    ],
     "Web": [
       "TypeScript",
       "React",
       "Next.js",
       "Express"
+    ],
+    "Tools": [
+      "Git"
     ]
   }
 }
