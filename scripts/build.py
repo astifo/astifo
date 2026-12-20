@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
-from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks, terminal
+from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks, terminal, HANDS, match, availability
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT/'profile.config.json').read_text(encoding='utf8'))
@@ -66,8 +66,8 @@ def collect():
 
 def picture(name, alt):
     return f'''<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg?v=3">
-  <img src="assets/{name}-light.svg?v=3" width="100%" alt="{escape(alt,quote=True)}">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg?v=4">
+  <img src="assets/{name}-light.svg?v=4" width="100%" alt="{escape(alt,quote=True)}">
 </picture>'''
 
 
@@ -79,7 +79,7 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     intro = f'''<details>
 <summary>{hero_image}</summary>
 
-<img width="100%" src="assets/terminal.svg" alt="0ff5cr!pt@astifo:~$ whoami · Rajesh B, Astifo · {escape(li['headline'] or CFG['role'])} · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt@astifo:~$ exit · Logged out. Scout still on patrol.">
+<img width="100%" src="assets/terminal.svg?v=4" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · {escape(li['headline'] or CFG['role'])} · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · {escape(CFG['goal'])} · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
 
 <sub>Click the banner again to close the terminal.</sub>
 
@@ -90,38 +90,23 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
 </p>
 
 <p align="center">
-  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=3" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
+  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=4" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=3" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
+  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=4" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
   &nbsp;
-  <a href="{URL}"><img src="assets/scanner.svg?v=3" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
+  <a href="{URL}"><img src="assets/scanner.svg?v=4" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>'''
     if CFG['links']:
         intro += '\n\n'+' · '.join(f'[{k}]({v})' for k,v in CFG['links'].items())
-    intro += f'''
-
-### 🎮 &nbsp; Unlock my intro
-
-**Rock, paper, scissors!** The scout picked ✂️ scissors. Tap your move.
+    intro += '\n\n### 🎮 &nbsp; Unlock my intro\n\n**Rock, paper, scissors!** Pick a hand. The scout switches every three seconds. Your first win unlocks my intro.'
+    for symbol,hand in zip(('✊','✋','✌️'),HANDS):
+        alt = escape((li['about'] or CFG['about']).replace('**','').replace('\n',' '))
+        intro += f'''
 
 <details>
-<summary>✊ &nbsp; Rock</summary>
+<summary>{symbol} &nbsp; {hand}</summary>
 
-`YOU WIN` &nbsp; Rock beats scissors.
-
-{li['about'] or CFG['about']}
-
-</details>
-<details>
-<summary>✋ &nbsp; Paper</summary>
-
-✂️ Snip! Try rock.
-
-</details>
-<details>
-<summary>✌️ &nbsp; Scissors</summary>
-
-A tie! Try rock.
+<img src="assets/{hand.lower()}.svg" width="100%" alt="{alt}">
 
 </details>'''
     if CFG['now'] or CFG['learning']:
@@ -143,14 +128,17 @@ A tie! Try rock.
         stats += '\n\n'+alt
     sections = [intro,projects,stats,kit]
     extra = []
+    if CFG['goal'] or CFG['hobbies']:
+        alt = escape(CFG['goal']+' '+CFG['hobbies'])
+        extra.append(f'<img src="assets/status.svg" width="100%" alt="{alt}">')
     for source,keys in [(li,['experience','education','skills','certifications','projects']),
-                        (CFG,['goal','hobbies','music','games','philosophy','quotes','humor'])]:
+                        (CFG,['music','games','philosophy','quotes','humor'])]:
         for k in keys:
             if source[k]:
-                extra.append(source[k] if k in ('goal','hobbies') else f'**{k.capitalize()}**  {source[k]}')
+                extra.append(f'**{k.capitalize()}**  {source[k]}')
     if extra:
-        sections.append('## 🌙 &nbsp; Off script\n\n'+'\n\n'.join(extra))
-    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=3" width="300" alt="Made with 🤍 by Astifo"></a></p>')
+        sections.append('## 🌙 &nbsp; 0ff5cr!pt\n\n'+'\n\n'.join(extra))
+    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg?v=4" width="300" alt="Made with 🤍 by Astifo"></a></p>')
     return '\n\n'.join(sections)+'\n'
 
 
@@ -165,7 +153,11 @@ def main():
         outputs[folder/'README.md'] = readme(theme,*data)
         first = data[1][0]
         project = CFG['projects'].get(first,{}).get('title',first)
-        outputs[folder/'assets/terminal.svg'] = terminal(CFG['linkedin']['headline'] or CFG['role'], project)
+        outputs[folder/'assets/terminal.svg'] = terminal(CFG['linkedin']['headline'] or CFG['role'], project, CFG['goal'])
+        start = date.fromisoformat(data[-1][-1]['contributionDays'][-1]['date']).toordinal()%3
+        for i,hand in enumerate(HANDS):
+            outputs[folder/f'assets/{hand.lower()}.svg'] = match(i,start,CFG['linkedin']['about'] or CFG['about'])
+        outputs[folder/'assets/status.svg'] = availability(CFG['goal'],CFG['hobbies'])
         outputs[folder/'assets/linkedin.svg'] = contact_icon('LinkedIn')
         outputs[folder/'assets/email.svg'] = contact_icon('Email')
         outputs[folder/'assets/signoff.svg'] = signoff()

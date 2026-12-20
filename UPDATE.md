@@ -36,6 +36,8 @@ The calendar shows 26 weeks. Streaks count consecutive calendar days with contri
 
 The workbench uses detected languages and graph dependencies alongside additional_stack. Logo paths come from [Simple Icons](https://github.com/simple-icons/simple-icons) under [CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). NetworkX, PyG and PyVis use custom graph symbols. Logos belong to their respective owners.
 
-The inline map animates automatically. GitHub does not pass cursor coordinates to embedded images. The earlier standalone game in docs is independent of the profile. In the README, tap the banner to reveal the terminal, then tap again to close. Choose rock to reveal the intro.
+The inline map animates automatically. GitHub does not pass cursor coordinates to embedded images. The earlier standalone game in docs is independent of the profile. In the README, tap the banner to reveal the terminal, then tap again to close. Choose any hand. The scout cycles every three seconds and the first winning round reveals the introduction. The starting hand rotates daily. Reduced motion immediately displays a winning round. The terminal replays every 20 seconds.
 
 The fixed artwork in scripts/lettering.json uses outlines for the motto in [Rubik Glitch](https://fonts.google.com/specimen/Rubik+Glitch), the alias in [Gafata](https://fonts.google.com/specimen/Gafata), and the personal signature in [Hugh is Life Personal Use by Billy Argel](https://www.1001fonts.com/hugh-is-life-personal-use-font.html). No font files are required at runtime.
+
+The custom SVG panels embed a Latin subset of [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) with its [OFL license](scripts/Roboto-OFL.txt). Native Markdown and disclosure labels use GitHub’s system font.
