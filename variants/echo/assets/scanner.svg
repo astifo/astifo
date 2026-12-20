@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 36 32">
+<title>Profile views</title>
+<style>@media(prefers-reduced-motion:no-preference){g{animation:look 3s ease-in-out infinite}@keyframes look{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}}</style>
+<path fill="#51259b" d="M36 0H9Q0 0 0 9V23Q0 32 9 32H36Z"/>
+<path d="M6 16Q18 0 30 16Q18 32 6 16Z" fill="#190d35" stroke="#8ffff7" stroke-width="1.8"/>
+<g><circle cx="18" cy="16" r="5" fill="#80fff5"/><circle cx="18" cy="16" r="2.5" fill="#190d35"/></g>
+</svg>

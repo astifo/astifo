@@ -4,32 +4,36 @@
   <img src="assets/hero-light.svg" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.">
 </picture></summary>
 
-### `0ff5cr!pt@astifo:~$`
+```yaml
+0ff5cr!pt@astifo:~$ whoami
 
-<details>
-<summary><code>whoami</code></summary>
-
-Rajesh B · Astifo · VIT Chennai<br>
-Ethical Hacker · Vulnerability & Bug Hunter · Developer · AI Explorer
-
-</details>
-
-<details>
-<summary><code>ls projects/</code></summary>
-
-[GraphVerse](https://github.com/astifo/graph_conversion) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
-
-</details>
-
-<details>
-<summary><code>exit</code></summary>
-
-```text
-exit: 1 job still running
-[1]  0ff5cr!pt   ↻   following the next edge
+name      : Rajesh B
+alias     : Astifo
+role      :
+  - Ethical Hacker
+  - Vulnerability & Bug Hunter
+  - Developer
+  - AI Explorer
+studying  : B.Tech CSE (Cybersecurity)
+campus    : VIT Chennai
+focus     :
+  - Digital forensics & network defense
+  - Windows telemetry & malware analysis
+  - Graph neural networks
+project   : GraphVerse
+offscreen : Editing & digital design
+motto     : "Hack Never Says Me Bye"
 ```
 
-</details>
+**`$ ls projects/`** &nbsp; [GraphVerse](https://github.com/astifo/graph_conversion) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
+
+```console
+0ff5cr!pt@astifo:~$ exit
+Logged out. Scout still on patrol.
+```
+
+<sub>Click the banner again to close the terminal.</sub>
+
 </details>
 
 <p align="center">
@@ -37,14 +41,39 @@ exit: 1 job still running
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/rajeshb-astifo/"><img src="assets/linkedin.svg" height="38" alt="LinkedIn" align="middle"></a>
+  <a href="https://www.linkedin.com/in/rajeshb-astifo/"><img src="assets/linkedin.svg" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="https://github.com/astifo"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="32" alt="Profile views" align="middle"></a>
+  <a href="mailto:hello.astifo@gmail.com"><img src="assets/email.svg" height="40" alt="Email Rajesh" title="hello.astifo@gmail.com" align="middle"></a>
+  &nbsp;
+  <a href="https://github.com/astifo"><img src="assets/scanner.svg" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=%3E_+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>
+
+### 🎮 &nbsp; Unlock my intro
+
+The scout found one broken pattern. **Open the odd row.**
+
+<details>
+<summary><code>01 ▸  ◆ ◇ ◆ ◇ ◆ ◇</code></summary>
+
+`↻` Still alternating. Try another row.
+
+</details>
+<details>
+<summary><code>02 ▸  ◆ ◇ ◆ ◆ ◇ ◆</code></summary>
+
+`✓ ACCESS GRANTED`
 
 I’m **Rajesh B**, aka **Astifo**. I study Computer Science and Engineering with a cybersecurity specialization at **VIT Chennai**.
 
 A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.
+
+</details>
+<details>
+<summary><code>03 ▸  ◇ ◆ ◇ ◆ ◇ ◆</code></summary>
+
+`↻` This one alternates too. Look for two filled diamonds together.
+
+</details>
 
 ## 🛰️ &nbsp; Follow the trace
 
@@ -66,12 +95,24 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days
 
-## ⚡ &nbsp; Hacker’s workbench
+## ⚡ &nbsp; Astifo’s Workbench
 
-<picture>
+<details>
+<summary><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
-  <img src="assets/tools-light.svg" width="100%" alt="C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
-</picture>
+  <img src="assets/tools-light.svg" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
+</picture></summary>
+
+**Code** · C++, Python<br>
+**Graphs** · NetworkX, PyG, PyVis<br>
+**Build** · CMake<br>
+**ML** · PyTorch<br>
+**Web** · TypeScript, React, Next.js, Express<br>
+**Tools** · Git
+
+**See it in use** · [GraphVerse](https://github.com/astifo/graph_conversion) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
+
+</details>
 
 ## 🌙 &nbsp; Off script
 
@@ -83,4 +124,4 @@ Away from the terminal, I edit and design digital artwork.
 
 ---
 
-Made with 🤍 by [**Astifo**](https://github.com/astifo)
+<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg" width="260" alt="Made with 🤍 by Astifo"></a></p>

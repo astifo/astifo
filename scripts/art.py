@@ -147,7 +147,8 @@ PILOT = """
  .hover{animation:bob 4s ease-in-out infinite}
  .blink{animation:blink 5s infinite}
  .spark{animation:pulse 2s ease-in-out infinite alternate}
- .glitch{animation:split 4s steps(1) infinite}
+ .glitch{animation:split 2s steps(1) infinite}
+ .ink{animation:shoot 5s linear infinite}
  .comet{animation:shoot 8s linear infinite}
  @keyframes shoot{to{stroke-dashoffset:-1800}}
  @keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
@@ -173,12 +174,12 @@ SIGNATURE = (
     'C499 66 517 169 409 211C333 245 322 157 498 127'
 )
 ALIAS = (
-    'M2 31L12 5L23 31M6 22L19 21 '
-    'M47 8Q21 12 39 18T31 29 '
-    'M54 2L78 4M66 4L67 29 M86 8L87 29 '
-    'M101 30L100 7L121 8M101 18L116 17 '
-    'M140 8C122 8 124 32 139 30C153 29 155 8 140 8Z '
-    'M2 38L21 37 M30 38L151 37'
+    'M3 31L12 7L24 42M3 26L20 25 '
+    'M47 10Q29 7 33 16C34 21 50 20 48 26Q47 31 30 30 '
+    'M55 1L77 5M65 4L67 34 M82 13L84 35 '
+    'M94 34L92 11L119 11M89 21L108 22 '
+    'M139 12C125 11 116 34 133 34C150 34 155 12 139 12Z '
+    'M3 48Q70 45 149 46'
 )
 
 
@@ -188,6 +189,7 @@ def neon(dark):
       <radialGradient id="night" cx=".76" cy=".54" r=".8">
         <stop stop-color="#9149e8"/><stop offset=".5" stop-color="#361569"/><stop offset="1" stop-color="#0d0824"/>
       </radialGradient>
+      <linearGradient id="ember" x2=".15" y2="1"><stop stop-color="#fff7b4"/><stop offset=".55" stop-color="#ffc53e"/><stop offset="1" stop-color="#ff5340"/></linearGradient>
       <linearGradient id="sun" x2="0" y2="1">
         <stop stop-color="#ffcf79"/><stop offset=".42" stop-color="#ff72b8"/><stop offset="1" stop-color="#9b44df"/>
       </linearGradient>
@@ -221,11 +223,16 @@ def neon(dark):
     body += '<g transform="translate(30 17) scale(1.08)" stroke-linecap="round" stroke-linejoin="round">'
     for offset,color,width in [(4,'#6026c2',6),(0,'#633fa3',5.1),(0,'url(#tiles)',5.1)]:
         body += path(SIGNATURE,color,width,f'transform="translate(0 {offset})"')
-    body += path(SIGNATURE,'#fff',3,'class="comet" stroke-dasharray="23 1777"') + '</g>'
-    body += '<g transform="translate(782 336) scale(.94)" stroke-linecap="round" stroke-linejoin="round">'
-    body += path(ALIAS,'#31fae8',6,'filter="url(#glow)"') + path(ALIAS,'#72fff3',2.6)
-    body += path(ALIAS,'#ff59ce',2.6,'class="glitch" opacity="0"')+'</g>'
-    body += label(70,292,'Hack Never Says Me Bye','#ffe0a0',30,'font-weight="bold"')
+    body += path(SIGNATURE,'#fff',3,'class="ink" stroke-dasharray="29 271"') + '</g>'
+    body += '<g transform="translate(807 334) scale(.8)" stroke-linecap="round" stroke-linejoin="round">'
+    body += path(ALIAS,'#ff3521',7,'filter="url(#glow)"') + path(ALIAS,'url(#ember)',4.1)
+    body += path(ALIAS,'#ff432c',3.5,'class="glitch" opacity="0"')+'</g>'
+    body += '<g transform="translate(60 294) skewX(-12)" style="font-weight:900;letter-spacing:.6px">'
+    for y,color in [(3,'#b53b63'),(0,'#ffe591')]:
+        body += label(0,y,'Hack Never Says Me Bye',color,36,'style="font-family:Arial Black,Arial,sans-serif"')
+    body += '</g>'
+    body += '<rect x="418" y="344" width="145" height="34" rx="7" fill="#270b21" stroke="#a02c43"/>'
+    body += label(490,368,'0ff5cr!pt','#ff7277',22,'text-anchor="middle" font-weight="bold"')
     body += label(46,370,'[ + ]  OPEN TERMINAL','#94fff2',20,'letter-spacing="2"')
     return svg('Rajesh B · Astifo — Hack Never Says Me Bye',396,'#100923' if dark else '#53298d',body)
 
@@ -277,13 +284,16 @@ def heatmap(weeks, dark):
 def arsenal(stack, icons, dark):
     items = list(dict.fromkeys(v for group in stack.values() for v in group))
     colors = ['#c9a6ff','#65fff0','#ffcc79','#fca3df','#a9cfff']
-    body = ''
+    body = """<style>@media (prefers-reduced-motion:no-preference){
+    .icon{animation:lift 4s ease-in-out infinite}
+    @keyframes lift{0%,32%,100%{transform:translateY(0)}16%{transform:translateY(-6px);filter:brightness(1.35)}}
+    }</style>"""
     for i,name in enumerate(items):
-        x,y = 14+235*(i%4),12+146*(i//4)
+        x,y = 10+158*(i%6),10+114*(i//6)
         c = colors[i%5]
-        body += f'<g transform="translate({x} {y})"><rect width="225" height="132" rx="17" fill="#341760"/>'
-        body += f'<rect width="225" height="126" rx="17" fill="#1a1036" stroke="{c}" stroke-opacity=".4"/>'
-        body += f'<g transform="translate(84 15) scale(2.32)" fill="{c}">'
+        body += f'<g transform="translate({x} {y})"><rect width="148" height="104" rx="17" fill="#341760"/>'
+        body += f'<rect width="148" height="99" rx="17" fill="#1a1036" stroke="{c}" stroke-opacity=".4"/>'
+        body += f'<g transform="translate(54 13) scale(1.65)" fill="{c}"><g class="icon" style="animation-delay:-{i*.28:.2f}s">'
         if name in icons:
             body += f'<path d="{icons[name]}"/>'
         elif name in ('NetworkX','PyG','PyVis'):
@@ -294,20 +304,44 @@ def arsenal(stack, icons, dark):
             body += ''.join(f'<circle cx="{a}" cy="{b}" r="2.3"/>' for a,b in nodes)
         else:
             body += label(0,17,'>_',c,16)
-        body += '</g>'+label(112,107,name,c,min(26,245//max(1,len(name))),'text-anchor="middle" font-weight="bold"')+'</g>'
-    return svg('Tools · '+', '.join(items),146*((len(items)+3)//4)+10,'#100923' if dark else '#efe6ff',body)
+        body += '</g></g>'+label(74,84,name,c,min(22,218//max(1,len(name))),'text-anchor="middle" font-weight="bold"')+'</g>'
+    return svg('Tools · '+', '.join(items),114*((len(items)+5)//6)+10,'#100923' if dark else '#efe6ff',body)
 
 
-def linkedin():
-    return """<svg xmlns="http://www.w3.org/2000/svg" width="180" height="42" viewBox="0 0 180 42">
-<title>LinkedIn</title>
-<defs><linearGradient id="face" x2=".9" y2=".4"><stop stop-color="#6934dc"/><stop offset="1" stop-color="#421790"/></linearGradient></defs>
-<style>@media (prefers-reduced-motion:no-preference){path{animation:light 4s linear infinite}@keyframes light{to{stroke-dashoffset:-360}}}</style>
-<rect y="4" width="180" height="38" rx="11" fill="#290763"/>
-<rect x="1" y="1" width="178" height="36" rx="10" fill="url(#face)" stroke="#c8a6ff"/>
-<path d="M10 2H170Q178 2 178 12V28Q178 36 170 36H10Q2 36 2 28V12Q2 2 10 2" fill="none" stroke="#80fff6" stroke-width="2" stroke-dasharray="26 334"/>
-<rect x="14" y="8" width="22" height="22" rx="4" fill="white"/>
-<g font-family="Arial,sans-serif" font-weight="bold"><text x="17" y="26" font-size="18" fill="#5123af">in</text>
-<text x="47" y="25" font-size="17" fill="white">LinkedIn</text><text x="145" y="26" fill="#96fff9" font-size="20">↗</text></g>
+def contact_icon(network):
+    glyph = ('<rect x="13" y="10" width="24" height="24" rx="4" fill="#fff"/>'
+             '<text x="16" y="29" font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="#5123af">in</text>'
+             if network=='LinkedIn' else
+             '<rect x="11" y="12" width="28" height="20" rx="4" fill="#fff"/>'
+             '<path d="M12 14L25 24 38 14" stroke="#5624bc" stroke-width="3" fill="none"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="50" height="48" viewBox="0 0 50 48">
+<title>{network}</title>
+<defs><linearGradient id="face" x2=".9" y2=".4"><stop stop-color="#854af4"/><stop offset="1" stop-color="#421790"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion:no-preference){{.lit{{animation:light 2s linear infinite}}@keyframes light{{to{{stroke-dashoffset:-168}}}}}}</style>
+<rect y="4" width="50" height="44" rx="12" fill="#290763"/>
+<rect x="1" y="1" width="48" height="42" rx="11" fill="url(#face)" stroke="#c8a6ff"/>
+<rect class="lit" x="2" y="2" width="46" height="40" rx="10" fill="none" stroke="#80fff6" stroke-width="2" stroke-dasharray="28 140"/>
+{glyph}</svg>
+"""
+
+
+def signoff():
+    # Connected pen strokes spell Astifo, with a long crossbar on the t.
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="286" height="60" viewBox="0 0 286 60">
+<title>Made with 🤍 by Astifo</title>
+<rect x="1" y="3" width="284" height="54" rx="27" fill="#170e31"/>
+<text x="21" y="36" font-size="18" font-family="Georgia,serif" font-style="italic" fill="#eadbff">Made with 🤍 by</text>
+<g transform="translate(168 7) scale(.89 1) skewX(-10)" fill="none" stroke="#e2baff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 38Q11 32 24 3L23 40M5 30L37 23M40 19C28 19 48 35 33 35Q27 34 49 22M52 7Q40 52 63 22M34 16L76 13M63 22Q58 41 76 24M65 12l.3 -.6M75 39C73 4 94 -8 83 12L75 22Q93 51 76 39M70 24L96 20M102 22C94 15 87 37 98 33Q107 27 102 22Q108 28 116 23"/>
+</g></svg>
+"""
+
+def scanner():
+    return """<svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 36 32">
+<title>Profile views</title>
+<style>@media(prefers-reduced-motion:no-preference){g{animation:look 3s ease-in-out infinite}@keyframes look{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}}</style>
+<path fill="#51259b" d="M36 0H9Q0 0 0 9V23Q0 32 9 32H36Z"/>
+<path d="M6 16Q18 0 30 16Q18 32 6 16Z" fill="#190d35" stroke="#8ffff7" stroke-width="1.8"/>
+<g><circle cx="18" cy="16" r="5" fill="#80fff5"/><circle cx="18" cy="16" r="2.5" fill="#190d35"/></g>
 </svg>
 """

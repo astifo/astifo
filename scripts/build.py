@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
-from art import THEMES, hero, metrics, arsenal, linkedin, streaks
+from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT/'profile.config.json').read_text(encoding='utf8'))
@@ -76,35 +76,37 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     def link(n):
         return f"[{CFG['projects'].get(n,{}).get('title',n)}]({URL}/{n})"
     hero_image = picture('hero','Rajesh B · Astifo — Hack Never Says Me Bye. Open terminal.')
+    roles = '\n  - '.join((li['headline'] or CFG['role']).split(' · '))
     intro = f'''<details>
 <summary>{hero_image}</summary>
 
-### `0ff5cr!pt@astifo:~$`
+```yaml
+0ff5cr!pt@astifo:~$ whoami
 
-<details>
-<summary><code>whoami</code></summary>
-
-Rajesh B · Astifo · VIT Chennai<br>
-{li['headline'] or CFG['role']}
-
-</details>
-
-<details>
-<summary><code>ls projects/</code></summary>
-
-{" · ".join(link(n) for n in names)}
-
-</details>
-
-<details>
-<summary><code>exit</code></summary>
-
-```text
-exit: 1 job still running
-[1]  0ff5cr!pt   ↻   following the next edge
+name      : Rajesh B
+alias     : Astifo
+role      :
+  - {roles}
+studying  : B.Tech CSE (Cybersecurity)
+campus    : VIT Chennai
+focus     :
+  - Digital forensics & network defense
+  - Windows telemetry & malware analysis
+  - Graph neural networks
+project   : {CFG['projects'].get(names[0],{}).get('title',names[0])}
+offscreen : Editing & digital design
+motto     : "Hack Never Says Me Bye"
 ```
 
-</details>
+**`$ ls projects/`** &nbsp; {" · ".join(link(n) for n in names)}
+
+```console
+0ff5cr!pt@astifo:~$ exit
+Logged out. Scout still on patrol.
+```
+
+<sub>Click the banner again to close the terminal.</sub>
+
 </details>
 
 <p align="center">
@@ -112,13 +114,40 @@ exit: 1 job still running
 </p>
 
 <p align="center">
-  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg" height="38" alt="LinkedIn" align="middle"></a>
+  <a href="{escape(li['url'])}"><img src="assets/linkedin.svg" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="{URL}"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="32" alt="Profile views" align="middle"></a>
+  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
+  &nbsp;
+  <a href="{URL}"><img src="assets/scanner.svg" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=%3E_+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>'''
     if CFG['links']:
         intro += '\n\n'+' · '.join(f'[{k}]({v})' for k,v in CFG['links'].items())
-    intro += '\n\n'+(li['about'] or CFG['about'])
+    intro += f'''
+
+### 🎮 &nbsp; Unlock my intro
+
+The scout found one broken pattern. **Open the odd row.**
+
+<details>
+<summary><code>01 ▸  ◆ ◇ ◆ ◇ ◆ ◇</code></summary>
+
+`↻` Still alternating. Try another row.
+
+</details>
+<details>
+<summary><code>02 ▸  ◆ ◇ ◆ ◆ ◇ ◆</code></summary>
+
+`✓ ACCESS GRANTED`
+
+{li['about'] or CFG['about']}
+
+</details>
+<details>
+<summary><code>03 ▸  ◇ ◆ ◇ ◆ ◇ ◆</code></summary>
+
+`↻` This one alternates too. Look for two filled diamonds together.
+
+</details>'''
     if CFG['now'] or CFG['learning']:
         intro += '\n\n'+' · '.join(filter(None,[CFG['now'],CFG['learning']]))
     projects = '## 🛰️ &nbsp; Follow the trace'
@@ -127,10 +156,16 @@ exit: 1 job still running
         projects += f'\n\n`0{i}`  **{link(n)}**'
         if blurb:
             projects += '<br>\n'+re.sub(r'[\[\]<>!*_`\\]', '', blurb.replace('\n',' '))
-    kit = '## ⚡ &nbsp; Hacker’s workbench\n\n'+picture('tools',', '.join(v for vs in stack.values() for v in vs))
+    kit = ('## ⚡ &nbsp; Astifo’s Workbench\n\n<details>\n<summary>'+
+           picture('tools','Open the workbench · '+', '.join(v for vs in stack.values() for v in vs))+
+           '</summary>\n\n'+'<br>\n'.join('**'+group+'** · '+', '.join(values) for group,values in stack.items())+
+           '\n\n**See it in use** · ' + ' · '.join(link(n) for n in names) + '\n\n</details>')
     current,best,active = streaks(weeks)
     alt = f'Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
     stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
+    if theme == 'echo':
+        stats = ('## 🟣 &nbsp; Activity\n\n<a href="https://astifo.github.io/astifo/">'+picture('activity',alt)+
+                 '</a>\n\n[Play chase ↗](https://astifo.github.io/astifo/) · Move your pointer or drag across the grid.')
     if theme != 'echo':
         stats += '\n\n'+alt
     sections = [intro,projects,stats,kit]
@@ -142,7 +177,7 @@ exit: 1 job still running
                 extra.append(source[k] if k in ('goal','hobbies') else f'**{k.capitalize()}**  {source[k]}')
     if extra:
         sections.append('## 🌙 &nbsp; Off script\n\n'+'\n\n'.join(extra))
-    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\nMade with 🤍 by [**Astifo**](https://github.com/astifo)')
+    sections.append('<!-- LATER:learning,linkedin,personal,links,pins -->\n\n---\n\n<p align="center"><a href="https://github.com/astifo"><img src="assets/signoff.svg" width="260" alt="Made with 🤍 by Astifo"></a></p>')
     return '\n\n'.join(sections)+'\n'
 
 
@@ -155,7 +190,10 @@ def main():
     for theme in THEMES:
         folder = ROOT/'variants'/theme
         outputs[folder/'README.md'] = readme(theme,*data)
-        outputs[folder/'assets/linkedin.svg'] = linkedin()
+        outputs[folder/'assets/linkedin.svg'] = contact_icon('LinkedIn')
+        outputs[folder/'assets/email.svg'] = contact_icon('Email')
+        outputs[folder/'assets/signoff.svg'] = signoff()
+        outputs[folder/'assets/scanner.svg'] = scanner()
         for mode in ['light','dark']:
             dark = mode=='dark'
             outputs[folder/f'assets/tools-{mode}.svg'] = arsenal(data[4],icons,dark)
