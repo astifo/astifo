@@ -24,9 +24,9 @@ def collect():
     for page in data:
         for r in page:
             n = r['name']
-            if r['fork'] or r['private'] or r['archived'] or n == 'astifo' or n in CFG['hide']:
+            if r.get('is_template') or r.get('visibility') != 'public' or r['fork'] or r['private'] or r['archived'] or n == 'astifo' or n in CFG['hide']:
                 continue
-            if r['size'] or n in CFG['pin'] or 'featured' in r['topics']:
+            if r['language'] or (r['size'] and n in CFG['projects']) or n in CFG['pin'] or 'featured' in r['topics']:
                 repos[n] = r
     newest = sorted(repos, key=lambda n: repos[n]['pushed_at'], reverse=True)
     ranked = sorted(newest, key=lambda n: 'featured' not in repos[n]['topics'])
@@ -36,7 +36,7 @@ def collect():
     if not names:
         raise ValueError('No eligible repositories')
     langs = Counter()
-    for n in names:
+    for n in repos:
         measured = api(f'repos/astifo/{n}/languages')
         if not measured and repos[n]['language']:
             raise ValueError('Missing language data for '+n)
@@ -44,10 +44,10 @@ def collect():
     if not sum(langs.values()):
         raise ValueError('Missing language data')
     stack = {'Code': [n for n,_ in langs.most_common() if n not in ('Makefile','Batchfile','CMake')][:4]}
-    if 'graph_conversion' in names and 'JavaScript' in stack['Code'] and set(names)=={'graph_conversion','Malware_Analysis','RoguePlanet'}:
+    if 'graph_conversion' in repos and 'JavaScript' in stack['Code'] and set(repos)=={'graph_conversion','Malware_Analysis','RoguePlanet'}:
         # JavaScript here includes bundled visualization assets.
         stack['Code'].remove('JavaScript')
-    if 'Malware_Analysis' in names:
+    if 'Malware_Analysis' in repos and any(f['name']=='requirements.txt' for f in api('repos/astifo/Malware_Analysis/contents')):
         req = subprocess.check_output(['gh','api','repos/astifo/Malware_Analysis/contents/requirements.txt',
                                        '-H','Accept: application/vnd.github.raw+json'],timeout=40).decode()
         graph = [v for k,v in [('networkx','NetworkX'),('torch_geometric','PyG'),('pyvis','PyVis')]
@@ -60,7 +60,8 @@ def collect():
     weeks = api('graphql','-f','query='+q)['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
     if sum(len(w["contributionDays"]) for w in weeks)<365 or not all(w['contributionDays'] for w in weeks):
         raise ValueError('Incomplete calendar')
-    stack.update(CFG.get('additional_stack',{}))
+    for group, tools in CFG.get('additional_stack', {}).items():
+        stack[group] = list(dict.fromkeys(stack.get(group, []) + tools))
     return repos, names, newest[0], langs, CFG['stack'] or stack, weeks
 
 

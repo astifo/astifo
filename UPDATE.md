@@ -30,7 +30,7 @@ Edit [profile.config.json](profile.config.json) on main, change a value inside t
 | goal | "Open to research collaborations" adds a public goal. |
 | links | {"Portfolio":"https://example.org","X":"https://x.com/example","Email":"mailto:me@example.org","Blog":"https://example.org/blog"} adds links beside the role. |
 
-Automatic order is pins, featured topic, then newest push, filling three places or more if pinned. Only public, unarchived originals are eligible. Zero-size entries need a pin or featured topic.
+Automatic order is pins, featured topic, then newest push, filling three places or more if pinned. Only public, unarchived originals are eligible. New entries without a detected language need a pin or featured topic unless already described under projects.
 
 The calendar shows 26 weeks. Streaks count consecutive calendar days with contributions over the last 365 days through the latest GitHub day, including today. If today's count is zero the current streak reads zero. Active days count all nonzero days in that window. The pilot traces a decorative path across the calendar. Reduced motion disables the trail, blinking, glow changes and glitch. GitHub supports the banner as a collapsible menu. It does not run commands.
 
@@ -41,3 +41,11 @@ The inline map animates automatically. GitHub does not pass cursor coordinates t
 The fixed artwork in scripts/lettering.json uses outlines for the motto in [Rubik Glitch](https://fonts.google.com/specimen/Rubik+Glitch), the banner alias in Chiller, and the personal signature in [Hugh is Life Personal Use by Billy Argel](https://www.1001fonts.com/hugh-is-life-personal-use-font.html). No font files are required at runtime.
 
 The custom SVG panels embed a Latin subset of [Roboto](https://github.com/google/fonts/tree/main/ofl/roboto) with its [OFL license](scripts/Roboto-OFL.txt). Native Markdown and disclosure labels use GitHub’s system font.
+
+## Automatic updates
+
+Refresh profile runs daily at 03:23 UTC, on relevant pushes and on manual dispatch. The public contribution calendar drives the trail and streaks. Follow the trace takes pinned projects first, then projects with the featured topic, then recent pushes. The workbench counts languages across eligible public projects, including those outside the featured three. Forks, archived projects, templates, hidden repositories and private work stay out. Pin or feature a project to include it before GitHub identifies a language. Additional tools merge into their groups.
+
+## New repositories
+
+The local new_repo.py helper uses GitHub CLI as astifo. Run python scripts/new_repo.py preview to inspect pending repositories, or use apply to initialize them. The initial baseline records existing repository IDs in ignored local storage. Keep this file on the automation machine. The helper skips forks, mirrors, archived projects and templates. It preserves existing instructions and README text. Conflicts require review. It never executes project code or copies project data into this repository.
