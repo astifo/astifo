@@ -377,6 +377,10 @@ def scanner():
 
 
 
+def terminal_svg(title, height, background, body):
+    return svg(title, height, background, body).replace(FONT, 'text{font-family:Consolas,"Liberation Mono",monospace}')
+
+
 def terminal(role, project):
     lines = [('name','Rajesh B'),('alias','Astifo'),('role','')]
     lines.extend(('',part) for part in role.split(' · '))
@@ -420,7 +424,7 @@ def terminal(role, project):
     body += command(h-60,'exit',5.4)
     body += show(label(28,h-24,'Logged out. Scout still on patrol.','#ff9aaa',21),7.3)
     body += '<style>'+''.join(timing.values())+'</style>'
-    return svg('0ff5cr!pt:~$ whoami · '+role+' · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.',h,'#0b0917',body).replace(FONT, 'text{font-family:Consolas,"Liberation Mono",monospace}')
+    return terminal_svg('0ff5cr!pt:~$ whoami · '+role+' · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.',h,'#0b0917',body)
 
 
 HANDS = ('Rock','Paper','Scissors')
@@ -435,18 +439,18 @@ def match(pick, about):
     body += path('M30 75H930','#563782')
     lines = []
     for paragraph in about.replace('**','').splitlines():
-        lines.extend(wrap(paragraph,57))
+        lines.extend(wrap(paragraph,55))
     body += label(30,125,'INTRO UNLOCKED','#75ffdc',23,'letter-spacing="3"')
     for i,line in enumerate(lines):
-        body += label(30,169+i*39,line,'#f0ecff',30)
-    return svg('Rock, paper, scissors · '+HANDS[pick],156+len(lines)*39,'#100923',body)
+        body += label(30,169+i*39,line,'#eae5ff',26)
+    return terminal_svg('Rock, paper, scissors · '+HANDS[pick],156+len(lines)*39,'#100923',body)
 
 
 def availability(goal, hobbies):
     body = '<circle cx="33" cy="39" r="8" fill="#73ffdf"/>'
     y = 48
     for text,color in [(goal,'#81ffe8'),(hobbies,'#e2ceff')]:
-        for line in wrap(text,61):
-            body += label(58,y,line,color,28)
+        for line in wrap(text,56):
+            body += label(58,y,line,color,26)
             y += 40
-    return svg('0ff5cr!pt · '+goal,y-5,'#140c2b',body)
+    return terminal_svg('0ff5cr!pt · '+goal,y-5,'#140c2b',body)

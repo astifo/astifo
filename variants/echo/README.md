@@ -24,26 +24,26 @@
 
 ### 🎮 &nbsp; Unlock my intro
 
-The scout picked **✌️ Scissors**. Choose the hand that beats it to unlock my intro.
+The scout picked **✊ Rock**. Choose the hand that beats it to unlock my intro.
 
 <details>
 <summary>✊ &nbsp; Rock</summary>
 
-<img src="assets/rock.svg?v=5" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
+A tie. Try another hand.
 
 </details>
 
 <details>
 <summary>✋ &nbsp; Paper</summary>
 
-Scissors beats paper. Try again.
+<img src="assets/paper.svg?v=6" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
 
 </details>
 
 <details>
 <summary>✌️ &nbsp; Scissors</summary>
 
-A tie. Try another hand.
+Rock beats scissors. Try again.
 
 </details>
 
@@ -64,7 +64,7 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=5">
-  <img src="assets/activity-light.svg?v=5" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
+  <img src="assets/activity-light.svg?v=5" width="100%" alt="Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
 </picture>
 
 ## ⚡ &nbsp; Astifo’s Workbench
@@ -88,7 +88,7 @@ Why does a Windows Defender race condition behave differently from one machine t
 
 ## 🌙 &nbsp; 0ff5cr!pt
 
-<img src="assets/status.svg" width="100%" alt="I’m up for hackathons and research collaborations in digital forensics and network defense. Away from the terminal, I edit and design digital artwork.">
+<img src="assets/status.svg?v=6" width="100%" alt="I’m up for hackathons and research collaborations in digital forensics and network defense. Away from the terminal, I edit and design digital artwork.">
 
 <!-- LATER:learning,linkedin,personal,links,pins -->
 

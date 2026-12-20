@@ -105,7 +105,7 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     for i,hand in enumerate(HANDS):
         if i == (scout+1)%3:
             alt = escape((li['about'] or CFG['about']).replace('**','').replace('\n',' '))
-            result = f'<img src="assets/{hand.lower()}.svg?v=5" width="100%" alt="You win! {alt}">'
+            result = f'<img src="assets/{hand.lower()}.svg?v=6" width="100%" alt="You win! {alt}">'
         elif i == scout:
             result = 'A tie. Try another hand.'
         else:
@@ -133,7 +133,7 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     extra = []
     if CFG['goal'] or CFG['hobbies']:
         alt = escape(CFG['goal']+' '+CFG['hobbies'])
-        extra.append(f'<img src="assets/status.svg" width="100%" alt="{alt}">')
+        extra.append(f'<img src="assets/status.svg?v=6" width="100%" alt="{alt}">')
     for source,keys in [(li,['experience','education','skills','certifications','projects']),
                         (CFG,['music','games','philosophy','quotes','humor'])]:
         for k in keys:
