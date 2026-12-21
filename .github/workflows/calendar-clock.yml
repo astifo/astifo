@@ -2,10 +2,10 @@ name: Profile timer
 run-name: Calendar / ${{ github.event_name }} / ${{ github.event.schedule || github.ref_name }}
 on:
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '0,30 * * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   update:
     if: github.repository == 'astifo/astifo' && github.ref == 'refs/heads/main'

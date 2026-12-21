@@ -54,7 +54,7 @@ function start(){
    path.push(...(i%2?col.reverse():col))
  }
  // Read only the calendar colors from the public profile export.
- fetch('https://raw.githubusercontent.com/astifo/astifo/main/assets/activity-dark.svg').then(r=>r.text()).then(text=>{
+ fetch('https://astifo-profile-images.astifohub.workers.dev/activity-dark.svg').then(r=>r.text()).then(text=>{
    let live=new DOMParser().parseFromString(text,'image/svg+xml').querySelectorAll('rect:has(>title)')
    if(live.length<176) return
    // The chase uses the most recent 26 columns of the full profile calendar.

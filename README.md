@@ -51,6 +51,11 @@ Rock beats scissors. Try again.
 
 ## 🛰️ &nbsp; Follow the trace
 
+<a href="https://github.com/astifo?tab=repositories"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/trace-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/trace-light.svg" width="100%" alt="Current project highlights · Browse all repositories">
+</picture></a>
+
 `01`  **[Malware Analysis](https://github.com/astifo/Malware_Analysis)**<br>
 Explore ransomware traces in 3D and train a graph neural network on the same data.
 
@@ -63,16 +68,16 @@ Why does a Windows Defender race condition behave differently from one machine t
 ## 🟣 &nbsp; Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=92c20b5a0ed3">
-  <img src="assets/activity-light.svg?v=92c20b5a0ed3" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/activity-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/activity-light.svg" width="100%" alt="GitHub contribution calendar · Current streak, best streak and active days over the last 365 days">
 </picture>
 
 ## ⚡ &nbsp; Astifo’s Workbench
 
 <details>
 <summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg?v=f69206ee8506">
-  <img src="assets/tools-light.svg?v=f69206ee8506" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/tools-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/tools-light.svg" width="100%" alt="Open the workbench · Languages and tools from public projects">
 </picture></summary>
 
 **Code** · C++, Python<br>

@@ -1,15 +1,14 @@
 # Maintaining Astifo
 
-The public [astifo/astifo](https://github.com/astifo/astifo) repository exists, and Actions is enabled. Publish these files on main to start. The included workflow requests contents write for this job. Keep the default token read-only. If a branch rule blocks bot commits, use a reviewed change through your normal branch process. The profile views badge uses [Komarev](https://github.com/antonkomarev/github-profile-views-counter). It approximates image loads, including cached requests and bots, and does not identify individual visitors. Other artwork is local.
+Cloudflare serves the live calendar, streaks, project highlights and tool icons. GitHub Actions checks the profile with read-only permissions. Neither job pushes generated files. The [profile views badge](https://github.com/antonkomarev/github-profile-views-counter) approximates image loads.
 
-1. In Actions → Refresh profile → Run workflow, choose main. The first push of the workflow also triggers a run. The separate Profile timer calls the same job.
-2. Check the job log, README and generated files in assets. An unchanged run skips the commit. A failure leaves the last published files in place. Scheduled runs are at minutes 17 and 47 every hour (UTC, subject to GitHub schedule delays). A public repository's schedule can be disabled after extended inactivity.
-3. Open [the profile](https://github.com/astifo) in both appearances, test the project links, click the banner twice to open and close the terminal and try a phone. Image caches may lag. Optionally pin GraphVerse and Malware_Analysis through Customize your pins. The README pin list is independent. Suggested bio is “0ff5cr!pt · Ethical hacker · Windows forensics & behavior graphs”. Optional status is “Following the next edge.”
-4. To preview locally, use Python 3.10+ with authenticated GitHub CLI and run `python scripts/build.py`. Review the diff. Generated files are overwritten.
+1. Run **Refresh profile** on main to verify generation and image availability. This check cannot force a Cloudflare refresh.
+2. Open the profile in both themes. Check the terminal, links and games. GitHub's image proxy may cache older images.
+3. To change permanent text, edit the config, run `python scripts/build.py` using Python 3.10+ and authenticated GitHub CLI, then review the README and artwork before committing intended changes. The files in assets and variants are local snapshots.
 
 ## Update in 60 seconds
 
-Edit [profile.config.json](profile.config.json) on main, change a value inside the quotes, commit, then check Actions. Use only public text. All examples below illustrate format. They are not new biographical claims. Empty personal fields disappear. Copy LinkedIn text manually. No scraping or automatic synchronization.
+Edit [profile.config.json](profile.config.json) on main, change a value inside the quotes, regenerate locally, review and commit the intended files. Use only public text. All examples below illustrate format. They are not new biographical claims. Empty personal fields disappear. Copy LinkedIn text manually. No scraping or automatic synchronization.
 
 | Field | Example and placement |
 |---|---|
@@ -44,9 +43,9 @@ The custom SVG panels embed a Latin subset of [Roboto](https://github.com/google
 
 ## Automatic updates
 
-[Profile timer](https://github.com/astifo/astifo/actions/workflows/calendar-clock.yml) owns the schedule. Check runs with event schedule to distinguish automatic refreshes from pushes and manual tests. Re-enable Profile timer after prolonged inactivity if needed.
+At the hour and half hour, the image service reads the public contribution calendar and public repository metadata. It validates the calendar before replacing the last successful images. No GitHub credential is configured on the image service. Public requests only retrieve fixed SVGs. Check the X-Profile-Updated response header for freshness. A snapshot value indicates the bundled fallback.
 
-Refresh profile runs at minutes 17 and 47 every hour (UTC, subject to GitHub schedule delays), on relevant pushes and on manual dispatch. The public contribution calendar drives the trail and streaks. Follow the trace takes pinned projects first, then projects with the featured topic, then recent pushes. The workbench counts languages across eligible public projects, including those outside the featured three. Forks, archived projects, templates, hidden repositories and private work stay out. Pin or feature a project to include it before GitHub identifies a language. Additional tools merge into their groups.
+The live strip ranks pins, featured projects and recent pushes. The detailed Markdown links and text below it remain curated until regenerated. The live workbench uses up to four primary languages from the public repository list, selected dependency files and configured tools. The expanded text uses the generator’s language breakdown and updates during a manual rebuild. The service retains previous images if a source fails, public API limits are reached or the project set exceeds its safety bounds (20 eligible repositories or 30 listed). The read-only GitHub timer checks the results independently. GitHub may delay scheduled checks.
 
 ## New repositories
 

@@ -17,3 +17,9 @@ id_ed25519
 credentials.json
 .aws/
 /Astifo_archive/
+
+# Local Worker state and credentials
+.wrangler/
+.dev.vars
+.dev.vars.*
+node_modules/
