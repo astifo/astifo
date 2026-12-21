@@ -2,8 +2,8 @@
 
 The public [astifo/astifo](https://github.com/astifo/astifo) repository exists, and Actions is enabled. Publish these files on main to start. The included workflow requests contents write for this job. Keep the default token read-only. If a branch rule blocks bot commits, use a reviewed change through your normal branch process. The profile views badge uses [Komarev](https://github.com/antonkomarev/github-profile-views-counter). It approximates image loads, including cached requests and bots, and does not identify individual visitors. Other artwork is local.
 
-1. In Actions → Refresh profile → Run workflow, choose main. The first push of the workflow also triggers a run. There is only one workflow.
-2. Check the job log, README and generated files in assets. An unchanged run skips the commit. A failure leaves the last published files in place. Scheduled runs are at minutes 07 and 37 every hour (UTC, subject to GitHub schedule delays). A public repository's schedule can be disabled after extended inactivity.
+1. In Actions → Refresh profile → Run workflow, choose main. The first push of the workflow also triggers a run. The separate Profile timer calls the same job.
+2. Check the job log, README and generated files in assets. An unchanged run skips the commit. A failure leaves the last published files in place. Scheduled runs are at minutes 17 and 47 every hour (UTC, subject to GitHub schedule delays). A public repository's schedule can be disabled after extended inactivity.
 3. Open [the profile](https://github.com/astifo) in both appearances, test the project links, click the banner twice to open and close the terminal and try a phone. Image caches may lag. Optionally pin GraphVerse and Malware_Analysis through Customize your pins. The README pin list is independent. Suggested bio is “0ff5cr!pt · Ethical hacker · Windows forensics & behavior graphs”. Optional status is “Following the next edge.”
 4. To preview locally, use Python 3.10+ with authenticated GitHub CLI and run `python scripts/build.py`. Review the diff. Generated files are overwritten.
 
@@ -44,7 +44,9 @@ The custom SVG panels embed a Latin subset of [Roboto](https://github.com/google
 
 ## Automatic updates
 
-Refresh profile runs at minutes 07 and 37 every hour (UTC, subject to GitHub schedule delays), on relevant pushes and on manual dispatch. The public contribution calendar drives the trail and streaks. Follow the trace takes pinned projects first, then projects with the featured topic, then recent pushes. The workbench counts languages across eligible public projects, including those outside the featured three. Forks, archived projects, templates, hidden repositories and private work stay out. Pin or feature a project to include it before GitHub identifies a language. Additional tools merge into their groups.
+[Profile timer](https://github.com/astifo/astifo/actions/workflows/calendar-clock.yml) owns the schedule. Check runs with event schedule to distinguish automatic refreshes from pushes and manual tests. Re-enable Profile timer after prolonged inactivity if needed.
+
+Refresh profile runs at minutes 17 and 47 every hour (UTC, subject to GitHub schedule delays), on relevant pushes and on manual dispatch. The public contribution calendar drives the trail and streaks. Follow the trace takes pinned projects first, then projects with the featured topic, then recent pushes. The workbench counts languages across eligible public projects, including those outside the featured three. Forks, archived projects, templates, hidden repositories and private work stay out. Pin or feature a project to include it before GitHub identifies a language. Additional tools merge into their groups.
 
 ## New repositories
 

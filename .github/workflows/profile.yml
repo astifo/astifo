@@ -2,9 +2,7 @@ name: Refresh profile
 run-name: Profile refresh / ${{ github.event_name }} / ${{ github.event.schedule || github.ref_name }}
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '7 * * * *'
-    - cron: '37 * * * *'
+  workflow_call:
   push:
     branches: [main]
     paths: ['README.md', 'profile.config.json', 'scripts/**', 'assets/**', '.github/workflows/profile.yml']
