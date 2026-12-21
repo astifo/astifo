@@ -63,8 +63,8 @@ Why does a Windows Defender race condition behave differently from one machine t
 ## 🟣 &nbsp; Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=7cb5e8445724">
-  <img src="assets/activity-light.svg?v=7cb5e8445724" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=d18f62fe9025">
+  <img src="assets/activity-light.svg?v=d18f62fe9025" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
 </picture>
 
 GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days
