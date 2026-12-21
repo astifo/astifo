@@ -16,3 +16,4 @@ id_ed25519
 *.tfstate*
 credentials.json
 .aws/
+/Astifo_archive/
