@@ -1,5 +1,6 @@
 """Run from any directory with Python 3.10+ and authenticated GitHub CLI."""
 import json
+import hashlib
 from html import escape
 import re
 import subprocess
@@ -56,10 +57,14 @@ def collect():
             stack['Graphs'] = graph
     if 'CMake' in langs:
         stack['Build'] = ['CMake']
-    q = 'query {user(login:"astifo"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'
+    q = 'query {user(login:"astifo"){contributionsCollection{contributionCalendar{weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}'
     weeks = api('graphql','-f','query='+q)['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
     if sum(len(w["contributionDays"]) for w in weeks)<365 or not all(w['contributionDays'] for w in weeks):
         raise ValueError('Incomplete calendar')
+    days = [day for week in weeks for day in week['contributionDays']]
+    dates = [date.fromisoformat(d['date']).toordinal() for d in days]
+    if dates != list(range(dates[0], dates[-1]+1)):
+        raise ValueError('Calendar has missing or duplicate days')
     for group, tools in CFG.get('additional_stack', {}).items():
         stack[group] = list(dict.fromkeys(stack.get(group, []) + tools))
     return repos, names, newest[0], langs, CFG['stack'] or stack, weeks
@@ -126,7 +131,7 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
            '</summary>\n\n'+'<br>\n'.join('**'+group+'** · '+', '.join(values) for group,values in stack.items())+
            '\n\n**See it in use** · ' + ' · '.join(link(n) for n in names) + '\n\n</details>')
     current,best,active = streaks(weeks)
-    alt = f'Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
+    alt = f'GitHub calendar through {weeks[-1]["contributionDays"][-1]["date"]} · Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
     stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
     if theme != 'echo':
         stats += '\n\n'+alt
@@ -170,6 +175,15 @@ def main():
             outputs[folder/f'assets/tools-{mode}.svg'] = arsenal(data[4],icons,dark)
             outputs[folder/f'assets/hero-{mode}.svg'] = hero(theme,dark)
             outputs[folder/f'assets/activity-{mode}.svg'] = metrics(theme,dark,data[-1])
+        # Version the changing images so cached README links track the rendered data.
+        for asset in ('activity', 'tools', 'terminal', 'status', 'rock', 'paper', 'scissors'):
+            variants = [asset+'-dark', asset+'-light'] if asset in ('activity','tools') else [asset]
+            content = ''.join(outputs[folder/f'assets/{key}.svg'] for key in variants)
+            version = hashlib.sha256(content.encode()).hexdigest()[:12]
+            for key in variants:
+                outputs[folder/'README.md'] = re.sub(
+                    rf'(assets/{key}\.svg\?v=)[a-f0-9]+', lambda m:m[1]+version,
+                    outputs[folder/'README.md'])
     selected = ROOT/'variants'/CFG['theme']
     outputs.update({ROOT/file.relative_to(selected): body for file,body in outputs.items() if file.is_relative_to(selected)})
     for file,body in outputs.items():

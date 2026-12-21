@@ -53,10 +53,13 @@ function start(){
    const col=cells.slice(i*7,i*7+7).map(r=>[+r.getAttribute('x')+14,+r.getAttribute('y')+13])
    path.push(...(i%2?col.reverse():col))
  }
- // Read only the calendar colors from the daily public profile export.
+ // Read only the calendar colors from the public profile export.
  fetch('https://raw.githubusercontent.com/astifo/astifo/main/assets/activity-dark.svg').then(r=>r.text()).then(text=>{
-   const live=new DOMParser().parseFromString(text,'image/svg+xml').querySelectorAll('rect:has(>title)')
+   let live=new DOMParser().parseFromString(text,'image/svg+xml').querySelectorAll('rect:has(>title)')
    if(live.length<176) return
+   // The chase uses the most recent 26 columns of the full profile calendar.
+   const latestX=[...new Set(Array.from(live,c=>c.getAttribute('x')))].slice(-26)
+   live=Array.from(live).filter(c=>latestX.includes(c.getAttribute('x')))
    cells.forEach((cell,i)=>{
      const fill=live[i]?.getAttribute('fill')
      cell.setAttribute('fill',/^#[0-9a-f]{6}$/i.test(fill)?fill:'#30214b')

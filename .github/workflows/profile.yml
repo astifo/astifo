@@ -2,10 +2,10 @@ name: Refresh profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '13,43 * * * *'
   push:
     branches: [main]
-    paths: ['profile.config.json', 'scripts/**', '.github/workflows/profile.yml']
+    paths: ['README.md', 'profile.config.json', 'scripts/**', 'assets/**', '.github/workflows/profile.yml']
 permissions:
   contents: write
 concurrency:

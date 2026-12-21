@@ -90,27 +90,7 @@ def hero(theme, dark):
 
 
 def metrics(theme, dark, weeks):
-    if theme == 'echo':
-        return heatmap(weeks,dark)
-    weeks = weeks[-26:]
-    bg, ink, dim, grid, accent = palette(theme, dark)
-    art = ''
-    # A serpentine path through the day cells. The trail never hides the data.
-    route = ''
-    for i, week in enumerate(weeks):
-        x = 30+i*35
-        for j, day in enumerate(week['contributionDays']):
-            y = 22+35*j
-            count = day['contributionCount']
-            art += f'<rect x="{x}" y="{y}" width="30" height="30" rx="6" fill="{grid}"/>'
-            if count:
-                art += f'<rect x="{x}" y="{y}" width="30" height="30" rx="6" fill="{accent}" opacity="{min(1,.36+.09*count):.2f}"/>'
-        last = 37+35*(len(week['contributionDays'])-1)
-        if i and i%2 and last < 247:
-            route += f'V{last}'
-        route += ('M' if not i else 'L') + f'{x+15} {last if i%2 else 37}V{37 if i%2 else last}'
-    art += path(route, ink, 5, 'class="snake" stroke-linecap="round" stroke-dashoffset="0" stroke-dasharray="58 12 8 12 4 6306"')
-    return svg('GitHub contributions over 26 weeks', 284, bg, art)
+    return heatmap(weeks, dark)
 
 
 # The same pilot appears at full scale in the masthead and on the calendar.
@@ -268,12 +248,26 @@ def heatmap(weeks, dark):
               ['#e4daf6','#c09cff','#9661e6','#7536bb','#007e81','#b75a00'])
     body = PILOT
     route = []
-    for i,week in enumerate(weeks[-26:]):
+    levels = dict(NONE=0, FIRST_QUARTILE=1, SECOND_QUARTILE=2, THIRD_QUARTILE=3, FOURTH_QUARTILE=4)
+    ink = '#f8f2ff' if dark else '#1c0c39'
+    days = [d for w in weeks for d in w['contributionDays']]
+    total = sum(d['contributionCount'] for d in days)
+    body += label(30,39,f'{total:,} contributions',ink,23,'font-weight="bold"')
+    body += label(930,39,days[0]['date']+'  /  '+days[-1]['date'],ink,18,'text-anchor="end"')
+    pitch = min(17, 884 // (len(weeks)-1))
+    left = (960 - pitch*(len(weeks)-1))//2
+    last_month = ''
+    for i,week in enumerate(weeks):
         column = []
-        for j,day in enumerate(week['contributionDays']):
-            x,y = 42+i*35,38+32*j
+        x = left+i*pitch
+        month = week['contributionDays'][0]['date'][5:7]
+        if month != last_month and i < len(weeks)-2:
+            body += label(x-7,73,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(month)-1],ink,15,'')
+        last_month = month
+        for day in week['contributionDays']:
+            y = 95+20*day['weekday']
             count = day['contributionCount']
-            body += (f'<rect x="{x-12}" y="{y-12}" width="24" height="24" rx="5" fill="{colors[min(5,count.bit_length())]}">'
+            body += (f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3" fill="{colors[levels[day["contributionLevel"]]]}">'
                      f'<title>{day["date"]} · {count}</title></rect>')
             column.append((x,y))
         route.extend(column[::-1] if i%2 else column)
@@ -285,17 +279,17 @@ def heatmap(weeks, dark):
             continue
         frames.append(f'{100*i/len(points):.3f}%{{transform:translate({x}px,{y}px)}}')
     body += ('<style>.train{display:none}@media (prefers-reduced-motion:no-preference){'
-             '.train{display:inline;animation:flight 52s linear infinite}'
-             '@keyframes flight{'+''.join(frames)+'100%{transform:translate(42px,38px)}}}</style>')
+             '.train{display:inline;animation:flight 88s linear infinite}'
+             '@keyframes flight{'+''.join(frames)+'100%%{transform:translate(%dpx,%dpx)}}}</style>' % route[0])
     # Clip a moving pool of light to the tiles, synchronized with the pilot.
     body += '<defs><clipPath id="cells">'+''.join(
-        f'<rect x="{x-12}" y="{y-12}" width="24" height="24" rx="5"/>' for x,y in route)
+        f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3"/>' for x,y in route)
     body += ('</clipPath><radialGradient id="pool"><stop stop-color="#8ffff8" stop-opacity=".94"/>'
              '<stop offset="1" stop-color="#60eaff" stop-opacity="0"/></radialGradient></defs>'
-             '<g clip-path="url(#cells)"><circle class="train" r="67" fill="url(#pool)" style="animation-delay:-6s"/></g>')
+             '<g clip-path="url(#cells)"><circle class="train" r="40" fill="url(#pool)" style="animation-delay:-6s"/></g>')
     for i in range(10,0,-1):
-        body += f'<circle class="train" r="{12-i}" fill="{["#fff2b4","#5ffff0","#ff90dc"][i//4]}" style="animation-delay:{i*.132-6:.3f}s"/>'
-    body += '<g class="train" style="animation-delay:-6s"><g transform="scale(.203)"><use href="#pilot"/></g></g>'
+        body += f'<circle class="train" r="{(12-i)*.65}" fill="{["#fff2b4","#5ffff0","#ff90dc"][i//4]}" style="animation-delay:{i*.132-6:.3f}s"/>'
+    body += '<g class="train" style="animation-delay:-6s"><g transform="scale(.15)"><use href="#pilot"/></g></g>'
     ink = '#f8f2ff' if dark else '#1c0c39'
     for i,(name,n) in enumerate(zip(['Current streak','Best streak','Active days'],streaks(weeks))):
         x = 166+i*314
