@@ -63,8 +63,8 @@ Turn a Windows snapshot into a graph of processes, memory and sockets.
 ## 🟣 &nbsp; Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=3687a82eb3f4">
-  <img src="assets/activity-light.svg?v=3687a82eb3f4" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=faa480ddb2b3">
+  <img src="assets/activity-light.svg?v=faa480ddb2b3" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
 </picture>
 
 ## ⚡ &nbsp; Astifo’s Workbench
