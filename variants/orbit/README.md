@@ -4,7 +4,7 @@
   <img src="assets/hero-light.svg?v=5" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.">
 </picture></summary>
 
-<img width="100%" src="assets/terminal.svg?v=72a79829032c" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
+<img width="100%" src="assets/terminal.svg?v=91d54a82adea" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
 
 <sub>Click the banner again to close the terminal.</sub>
 
@@ -51,20 +51,20 @@ Rock beats scissors. Try again.
 
 ## 🛰️ &nbsp; Follow the trace
 
-`01`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
-Why does a Windows Defender race condition behave differently from one machine to the next?
-
-`02`  **[Malware Analysis](https://github.com/astifo/Malware_Analysis)**<br>
+`01`  **[Malware Analysis](https://github.com/astifo/Malware_Analysis)**<br>
 Explore ransomware traces in 3D and train a graph neural network on the same data.
 
-`03`  **[GraphVerse](https://github.com/astifo/graph_conversion)**<br>
+`02`  **[GraphVerse](https://github.com/astifo/graph_conversion)**<br>
 Turn a Windows snapshot into a graph of processes, memory and sockets.
+
+`03`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
+Why does a Windows Defender race condition behave differently from one machine to the next?
 
 ## 🟣 &nbsp; Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=ac1d7c98d581">
-  <img src="assets/activity-light.svg?v=ac1d7c98d581" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=7cb5e8445724">
+  <img src="assets/activity-light.svg?v=7cb5e8445724" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
 </picture>
 
 GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days
@@ -84,7 +84,7 @@ GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days ·
 **Web** · TypeScript, React, Next.js, Express<br>
 **Tools** · Git
 
-**See it in use** · [RoguePlanet](https://github.com/astifo/RoguePlanet) · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [GraphVerse](https://github.com/astifo/graph_conversion)
+**See it in use** · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [GraphVerse](https://github.com/astifo/graph_conversion) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
 
 </details>
 
