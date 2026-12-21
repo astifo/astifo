@@ -4,7 +4,7 @@
   <img src="assets/hero-light.svg?v=5" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.">
 </picture></summary>
 
-<img width="100%" src="assets/terminal.svg?v=5" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
+<img width="100%" src="assets/terminal.svg?v=72a79829032c" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
 
 <sub>Click the banner again to close the terminal.</sub>
 
@@ -24,26 +24,26 @@
 
 ### 🎮 &nbsp; Unlock my intro
 
-The scout picked **✌️ Scissors**. Choose the hand that beats it to unlock my intro.
+The scout picked **✊ Rock**. Choose the hand that beats it to unlock my intro.
 
 <details>
 <summary>✊ &nbsp; Rock</summary>
 
-<img src="assets/rock.svg?v=6" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
+A tie. Try another hand.
 
 </details>
 
 <details>
 <summary>✋ &nbsp; Paper</summary>
 
-Scissors beats paper. Try again.
+<img src="assets/paper.svg?v=b480fcc872d3" width="100%" alt="You win! I’m Rajesh B, aka Astifo. I study Computer Science and Engineering with a cybersecurity specialization at VIT Chennai.  A process exits. What did it leave behind? I turn Windows snapshots and ransomware traces into graphs to see which processes, files, and connections tell the story.">
 
 </details>
 
 <details>
 <summary>✌️ &nbsp; Scissors</summary>
 
-A tie. Try another hand.
+Rock beats scissors. Try again.
 
 </details>
 
@@ -63,18 +63,18 @@ Turn a Windows snapshot into a graph of processes, memory and sockets.
 ## 🟣 &nbsp; Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=5">
-  <img src="assets/activity-light.svg?v=5" width="100%" alt="Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=3687a82eb3f4">
+  <img src="assets/activity-light.svg?v=3687a82eb3f4" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
 </picture>
 
-Last 365 days · Current streak 15 days · Best streak 79 days · 266 active days
+GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days
 
 ## ⚡ &nbsp; Astifo’s Workbench
 
 <details>
 <summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg?v=5">
-  <img src="assets/tools-light.svg?v=5" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg?v=f69206ee8506">
+  <img src="assets/tools-light.svg?v=f69206ee8506" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
 </picture></summary>
 
 **Code** · C++, Python<br>
@@ -90,7 +90,7 @@ Last 365 days · Current streak 15 days · Best streak 79 days · 266 active day
 
 ## 🌙 &nbsp; 0ff5cr!pt
 
-<img src="assets/status.svg?v=6" width="100%" alt="I’m up for hackathons and research collaborations in digital forensics and network defense. Away from the terminal, I edit and design digital artwork.">
+<img src="assets/status.svg?v=30610d183f40" width="100%" alt="I’m up for hackathons and research collaborations in digital forensics and network defense. Away from the terminal, I edit and design digital artwork.">
 
 <!-- LATER:learning,linkedin,personal,links,pins -->
 
