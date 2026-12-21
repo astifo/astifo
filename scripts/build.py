@@ -1,6 +1,7 @@
 """Run from any directory with Python 3.10+ and authenticated GitHub CLI."""
 import json
 import hashlib
+import os
 from html import escape
 import re
 import subprocess
@@ -151,6 +152,13 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     return '\n\n'.join(sections)+'\n'
 
 
+def verify_calendar(svg, days):
+    cells = ElementTree.fromstring(svg).findall('.//{*}rect/{*}title')
+    expected = [f"{day['date']} \u00b7 {day['contributionCount']}" for day in days]
+    if [cell.text for cell in cells] != expected:
+        raise ValueError('Rendered calendar differs from GitHub contribution data')
+
+
 def main():
     if CFG['theme'] not in THEMES:
         raise ValueError('Unknown theme')
@@ -189,6 +197,15 @@ def main():
     for file,body in outputs.items():
         if file.suffix=='.svg':
             ElementTree.fromstring(body)
+    days = [d for w in data[-1] for d in w['contributionDays']]
+    for mode in ('dark', 'light'):
+        verify_calendar(outputs[ROOT/f'assets/activity-{mode}.svg'], days)
+    total = sum(d['contributionCount'] for d in days)
+    summary = f"Verified both calendars: {len(days)} days through {days[-1]['date']}, {total} contributions."
+    print(summary)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf8') as log:
+            print(summary, file=log)
     for file,body in outputs.items():
         file.parent.mkdir(parents=True,exist_ok=True)
         file.write_text(body,encoding='utf8',newline='\n')
