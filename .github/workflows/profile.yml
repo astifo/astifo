@@ -9,11 +9,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: profile-main
+  group: profile-main-${{ github.actor_id }}-${{ github.triggering_actor }}
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.repository == 'astifo/astifo' && github.ref == 'refs/heads/main'
+    if: github.repository_owner_id == '249756565' && github.actor_id == '249756565' && github.actor == 'astifo' && github.triggering_actor == 'astifo' && github.repository == 'astifo/astifo' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

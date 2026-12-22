@@ -8,5 +8,5 @@ permissions:
   contents: read
 jobs:
   update:
-    if: github.repository == 'astifo/astifo' && github.ref == 'refs/heads/main'
+    if: github.repository_owner_id == '249756565' && github.actor_id == '249756565' && github.actor == 'astifo' && github.triggering_actor == 'astifo' && github.repository == 'astifo/astifo' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/profile.yml
