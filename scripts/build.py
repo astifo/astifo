@@ -198,8 +198,8 @@ def main():
             outputs[folder/f'assets/hero-{mode}.svg'] = hero(theme,dark)
             outputs[folder/f'assets/activity-{mode}.svg'] = metrics(theme,dark,data[-1])
         # Version the changing images so cached README links track the rendered data.
-        for asset in ('activity', 'tools', 'terminal', 'status', 'rock', 'paper', 'scissors'):
-            variants = [asset+'-dark', asset+'-light'] if asset in ('activity','tools') else [asset]
+        for asset in ('hero', 'activity', 'tools', 'terminal', 'status', 'rock', 'paper', 'scissors'):
+            variants = [asset+'-dark', asset+'-light'] if asset in ('hero','activity','tools') else [asset]
             content = ''.join(outputs[folder/f'assets/{key}.svg'] for key in variants)
             version = hashlib.sha256(content.encode()).hexdigest()[:12]
             for key in variants:

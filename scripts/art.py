@@ -218,7 +218,8 @@ def neon(dark):
         body += path(f'M{x} 396L{480+(x-480)*.45:.0f} 333','#412169')
     for y in (333,340,351,370,393):
         body += path(f'M0 {y}H960','#432069')
-    body += '<g transform="translate(747 164) rotate(9)"><g class="hover"><use href="#pilot"/></g></g>'
+    # The banner layer references the shared pilot without changing the calendar sprite.
+    body += Path(__file__).with_name('pink-arcade.svg').read_text(encoding='utf8')
     body += '<g transform="translate(30 17) scale(1.08)" stroke-linecap="round" stroke-linejoin="round">'
     for offset,color,width in [(4,'#6026c2',6),(0,'#633fa3',5.1),(0,'url(#tiles)',5.1)]:
         body += path(SIGNATURE,color,width,f'transform="translate(0 {offset})"')
