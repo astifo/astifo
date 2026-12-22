@@ -94,6 +94,13 @@ def metrics(theme, dark, weeks):
 
 
 # The same pilot appears at full scale in the masthead and on the calendar.
+PILOT_FACE = """  <g fill="#63fff3" class="blink">
+   <rect id="eye" x="-44" y="-21" width="19" height="37" rx="9"/>
+   <use href="#eye" transform="translate(64)"/>
+   <g filter="url(#glow)"><use href="#eye"/><use href="#eye" transform="translate(64)"/></g>
+  </g>
+  <path d="M-12 12Q-6 20 0 12Q6 20 12 12" fill="none" stroke="#70fdeb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-61 14h11M50 14h11" stroke="#ff91cb" stroke-width="5" stroke-linecap="round"/>"""
 PILOT = """
 <defs>
  <linearGradient id="enamel" x2=".3" y2="1">
@@ -125,13 +132,7 @@ PILOT = """
   <path d="M-61 -61Q-29 -83 29 -71" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
   <rect x="-76" y="-55" width="152" height="100" rx="47" fill="url(#glass)" stroke="#372864" stroke-width="4"/>
   <path d="M-63 -27Q-46 -60 38 -46Q-20 -46 -63 -27" fill="#b6a1ff"/>
-  <g fill="#63fff3" class="blink">
-   <rect id="eye" x="-44" y="-21" width="19" height="37" rx="9"/>
-   <use href="#eye" transform="translate(64)"/>
-   <g filter="url(#glow)"><use href="#eye"/><use href="#eye" transform="translate(64)"/></g>
-  </g>
-  <path d="M-12 12Q-6 20 0 12Q6 20 12 12" fill="none" stroke="#70fdeb" stroke-width="4" stroke-linecap="round"/>
-  <path d="M-61 14h11M50 14h11" stroke="#ff91cb" stroke-width="5" stroke-linecap="round"/>
+""" + PILOT_FACE + """
   <g fill="url(#enamel)" stroke="#332368" stroke-width="3">
    <ellipse cx="-61" cy="69" rx="17" ry="23" transform="rotate(30 -61 69)"/>
    <ellipse cx="61" cy="69" rx="17" ry="23" transform="rotate(-30 61 69)"/>
@@ -183,7 +184,8 @@ ALIAS = (
 
 
 def neon(dark):
-    body = PILOT + """
+    # The banner animates expressions over the shared visor. Keep the tiny calendar face static.
+    body = PILOT.replace(PILOT_FACE, "") + """
     <defs>
       <radialGradient id="night" cx=".76" cy=".54" r=".8">
         <stop stop-color="#9149e8"/><stop offset=".5" stop-color="#361569"/><stop offset="1" stop-color="#0d0824"/>
@@ -219,7 +221,8 @@ def neon(dark):
     for y in (333,340,351,370,393):
         body += path(f'M0 {y}H960','#432069')
     # The banner layer references the shared pilot without changing the calendar sprite.
-    body += Path(__file__).with_name('pink-arcade.svg').read_text(encoding='utf8')
+    layer = Path(__file__).with_name('pink-arcade.svg').read_text(encoding='utf8')
+    body += layer.replace('<!-- original expression -->', PILOT_FACE)
     body += '<g transform="translate(30 17) scale(1.08)" stroke-linecap="round" stroke-linejoin="round">'
     for offset,color,width in [(4,'#6026c2',6),(0,'#633fa3',5.1),(0,'url(#tiles)',5.1)]:
         body += path(SIGNATURE,color,width,f'transform="translate(0 {offset})"')

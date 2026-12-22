@@ -42,13 +42,7 @@
   <path d="M-61 -61Q-29 -83 29 -71" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
   <rect x="-76" y="-55" width="152" height="100" rx="47" fill="url(#glass)" stroke="#372864" stroke-width="4"/>
   <path d="M-63 -27Q-46 -60 38 -46Q-20 -46 -63 -27" fill="#b6a1ff"/>
-  <g fill="#63fff3" class="blink">
-   <rect id="eye" x="-44" y="-21" width="19" height="37" rx="9"/>
-   <use href="#eye" transform="translate(64)"/>
-   <g filter="url(#glow)"><use href="#eye"/><use href="#eye" transform="translate(64)"/></g>
-  </g>
-  <path d="M-12 12Q-6 20 0 12Q6 20 12 12" fill="none" stroke="#70fdeb" stroke-width="4" stroke-linecap="round"/>
-  <path d="M-61 14h11M50 14h11" stroke="#ff91cb" stroke-width="5" stroke-linecap="round"/>
+
   <g fill="url(#enamel)" stroke="#332368" stroke-width="3">
    <ellipse cx="-61" cy="69" rx="17" ry="23" transform="rotate(30 -61 69)"/>
    <ellipse cx="61" cy="69" rx="17" ry="23" transform="rotate(-30 61 69)"/>
@@ -120,6 +114,20 @@
 @keyframes floatnote{0%{transform:translate(-13px,34px) rotate(-12deg) scale(.68);opacity:0}18%{opacity:1}46%{transform:translate(5px,-2px) rotate(11deg) scale(1.1);opacity:1}80%{opacity:.9}100%{transform:translate(23px,-48px) rotate(25deg) scale(.71);opacity:0}}
 .phones{animation:beatlight 1s ease-in-out infinite}
 @keyframes beatlight{0%,100%{opacity:.38}22%,67%{opacity:1}47%{opacity:.5}}
+
+.joy{animation:liftface 1s ease-in-out infinite}.sing{animation:sing .99s ease-in-out infinite;transform-origin:0 10px}.wink{animation:winking 2.5s ease-in-out infinite;transform-origin:30px 0}
+@keyframes liftface{50%{transform:translateY(-2.7px)}}@keyframes sing{0%,100%{transform:scaleY(.85)}25%{transform:scaleY(1.1)}60%{transform:scaleY(.45)}}
+@keyframes winking{0%,60%,100%{transform:scaleY(1)}70%,85%{transform:scaleY(.35)}}
+/* Four six-second slots. Each blink closes before the next expression opens. */
+.expression{animation:expression 24s ease-in-out infinite}
+.expression.original{animation-delay:-.15s}
+.expression.chorus{animation-delay:-18.15s}
+.expression.note-wink{animation-delay:-12.15s}
+.expression.stereo{animation-delay:-6.15s}
+@keyframes expression{
+  0%,25%,100%{opacity:0;transform:scaleY(.035)}
+  .6%,24.4%{opacity:1;transform:scaleY(1)}
+}
 }</style>
   <g transform="translate(747 174)">
     <g id="spectrum">
@@ -244,6 +252,139 @@
       <path d="M-78-103Q-8-168 75-107" stroke="white" stroke-width="2.2" fill="none" opacity=".85"/>
       <path d="M-107 -26C-114 -171 114 -171 107 -26" stroke="#ff7de2" stroke-width="2" fill="none" class="phones"/>
       <use href="#pilot"/>
+      <g class="expression original" opacity="1">
+          <g fill="#63fff3" class="blink">
+   <rect id="eye" x="-44" y="-21" width="19" height="37" rx="9"/>
+   <use href="#eye" transform="translate(64)"/>
+   <g filter="url(#glow)"><use href="#eye"/><use href="#eye" transform="translate(64)"/></g>
+  </g>
+  <path d="M-12 12Q-6 20 0 12Q6 20 12 12" fill="none" stroke="#70fdeb" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-61 14h11M50 14h11" stroke="#ff91cb" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <g class="expression chorus" opacity="0">
+        <g class="joy">
+          <g filter="url(#glow)" opacity=".8">
+            <path d="M-47 2Q-34-22-21 2 M21 2Q34-22 47 2" fill="none" stroke="#7efff8" stroke-width="7.5" stroke-linecap="round"/>
+          </g>
+          <path d="M-47 2Q-34-22-21 2 M21 2Q34-22 47 2" fill="none" stroke="#7efff8" stroke-width="7.5" stroke-linecap="round"/>
+        </g>
+        <g class="sing">
+          <path d="M-14 9Q0 13 14 9Q12 27 0 27Q-12 27-14 9" fill="#3c153d" stroke="#7efff8" stroke-width="2.6"/>
+          <path d="M-8 20Q-1 14 8 20Q1 30-8 20" fill="#ff91d1"/>
+        </g>
+        <path d="M-56 12l-3 5m10-5-3 5m99-5-3 5m10-5-3 5" stroke="#ff87ca" stroke-linecap="round" stroke-width="3.5"/>
+      </g>
+      <g class="expression note-wink" opacity="0">
+        <g class="joy">
+          <g filter="url(#glow)" opacity=".8">
+            <g transform="translate(-31 6) rotate(-8)">
+              <path d="M0 0V-24Q12-20 13-12Q7-17 4-16V1Z" fill="#ffdf83" stroke="#ffdf83" stroke-width="1.5"/>
+              <ellipse cx="-5" cy="0" rx="9.5" ry="7.2" fill="#ffdf83"/>
+            </g>
+          </g>
+          <g transform="translate(-31 6) rotate(-8)">
+            <path d="M0 0V-24Q12-20 13-12Q7-17 4-16V1Z" fill="#ffdf83" stroke="#ffdf83" stroke-width="1.5"/>
+            <ellipse cx="-5" cy="0" rx="9.5" ry="7.2" fill="#ffdf83"/>
+          </g>
+        </g>
+        <g class="wink">
+          <g filter="url(#glow)" opacity=".8">
+            <path d="M40 -12L21 -2L42 3" fill="none" stroke="#6efcef" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path d="M40 -12L21 -2L42 3" fill="none" stroke="#6efcef" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path d="M-11 14Q1 27 15 10" stroke="#7cfff4" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M-56 12l-3 5m10-5-3 5m99-5-3 5m10-5-3 5" stroke="#ff87ca" stroke-linecap="round" stroke-width="3.5"/>
+      </g>
+      <g class="expression stereo" opacity="0">
+        <g filter="url(#glow)" opacity=".8">
+          <g transform="translate(-14.0 -2)">
+            <rect x="-2" y="-4" width="4.3" height="8" rx="2" class="freq" style="animation-delay:--0.100s" fill="#ff80ce"/>
+          </g>
+          <g transform="translate(-19.7 -2)">
+            <rect x="-2" y="-9" width="4.3" height="18" rx="2" class="freq" style="animation-delay:-0.035s" fill="#ff99da"/>
+          </g>
+          <g transform="translate(-25.4 -2)">
+            <rect x="-2" y="-15" width="4.3" height="30" rx="2" class="freq" style="animation-delay:-0.170s" fill="#f2beff"/>
+          </g>
+          <g transform="translate(-31.1 -2)">
+            <rect x="-2" y="-10" width="4.3" height="20" rx="2" class="freq" style="animation-delay:-0.305s" fill="#bdadff"/>
+          </g>
+          <g transform="translate(-36.8 -2)">
+            <rect x="-2" y="-13" width="4.3" height="26" rx="2" class="freq" style="animation-delay:-0.440s" fill="#62fff5"/>
+          </g>
+          <g transform="translate(-42.5 -2)">
+            <rect x="-2" y="-7" width="4.3" height="14" rx="2" class="freq" style="animation-delay:-0.575s" fill="#62fff5"/>
+          </g>
+          <g transform="translate(-48.2 -2)">
+            <rect x="-2" y="-3" width="4.3" height="6" rx="2" class="freq" style="animation-delay:-0.710s" fill="#62fff5"/>
+          </g>
+          <g transform="translate(14.0 -2)">
+            <rect x="-2" y="-4" width="4.3" height="8" rx="2" class="freq" style="animation-delay:-0.100s" fill="#ff80ce"/>
+          </g>
+          <g transform="translate(19.7 -2)">
+            <rect x="-2" y="-9" width="4.3" height="18" rx="2" class="freq" style="animation-delay:-0.235s" fill="#ff99da"/>
+          </g>
+          <g transform="translate(25.4 -2)">
+            <rect x="-2" y="-15" width="4.3" height="30" rx="2" class="freq" style="animation-delay:-0.370s" fill="#f2beff"/>
+          </g>
+          <g transform="translate(31.1 -2)">
+            <rect x="-2" y="-10" width="4.3" height="20" rx="2" class="freq" style="animation-delay:-0.505s" fill="#bdadff"/>
+          </g>
+          <g transform="translate(36.8 -2)">
+            <rect x="-2" y="-13" width="4.3" height="26" rx="2" class="freq" style="animation-delay:-0.640s" fill="#62fff5"/>
+          </g>
+          <g transform="translate(42.5 -2)">
+            <rect x="-2" y="-7" width="4.3" height="14" rx="2" class="freq" style="animation-delay:-0.775s" fill="#62fff5"/>
+          </g>
+          <g transform="translate(48.2 -2)">
+            <rect x="-2" y="-3" width="4.3" height="6" rx="2" class="freq" style="animation-delay:-0.910s" fill="#62fff5"/>
+          </g>
+        </g>
+        <g transform="translate(-14.0 -2)">
+          <rect x="-2" y="-4" width="4.3" height="8" rx="2" class="freq" style="animation-delay:--0.100s" fill="#ff80ce"/>
+        </g>
+        <g transform="translate(-19.7 -2)">
+          <rect x="-2" y="-9" width="4.3" height="18" rx="2" class="freq" style="animation-delay:-0.035s" fill="#ff99da"/>
+        </g>
+        <g transform="translate(-25.4 -2)">
+          <rect x="-2" y="-15" width="4.3" height="30" rx="2" class="freq" style="animation-delay:-0.170s" fill="#f2beff"/>
+        </g>
+        <g transform="translate(-31.1 -2)">
+          <rect x="-2" y="-10" width="4.3" height="20" rx="2" class="freq" style="animation-delay:-0.305s" fill="#bdadff"/>
+        </g>
+        <g transform="translate(-36.8 -2)">
+          <rect x="-2" y="-13" width="4.3" height="26" rx="2" class="freq" style="animation-delay:-0.440s" fill="#62fff5"/>
+        </g>
+        <g transform="translate(-42.5 -2)">
+          <rect x="-2" y="-7" width="4.3" height="14" rx="2" class="freq" style="animation-delay:-0.575s" fill="#62fff5"/>
+        </g>
+        <g transform="translate(-48.2 -2)">
+          <rect x="-2" y="-3" width="4.3" height="6" rx="2" class="freq" style="animation-delay:-0.710s" fill="#62fff5"/>
+        </g>
+        <g transform="translate(14.0 -2)">
+          <rect x="-2" y="-4" width="4.3" height="8" rx="2" class="freq" style="animation-delay:-0.100s" fill="#ff80ce"/>
+        </g>
+        <g transform="translate(19.7 -2)">
+          <rect x="-2" y="-9" width="4.3" height="18" rx="2" class="freq" style="animation-delay:-0.235s" fill="#ff99da"/>
+        </g>
+        <g transform="translate(25.4 -2)">
+          <rect x="-2" y="-15" width="4.3" height="30" rx="2" class="freq" style="animation-delay:-0.370s" fill="#f2beff"/>
+        </g>
+        <g transform="translate(31.1 -2)">
+          <rect x="-2" y="-10" width="4.3" height="20" rx="2" class="freq" style="animation-delay:-0.505s" fill="#bdadff"/>
+        </g>
+        <g transform="translate(36.8 -2)">
+          <rect x="-2" y="-13" width="4.3" height="26" rx="2" class="freq" style="animation-delay:-0.640s" fill="#62fff5"/>
+        </g>
+        <g transform="translate(42.5 -2)">
+          <rect x="-2" y="-7" width="4.3" height="14" rx="2" class="freq" style="animation-delay:-0.775s" fill="#62fff5"/>
+        </g>
+        <g transform="translate(48.2 -2)">
+          <rect x="-2" y="-3" width="4.3" height="6" rx="2" class="freq" style="animation-delay:-0.910s" fill="#62fff5"/>
+        </g>
+        <path d="M-10 15Q-2 21 10 13" fill="none" stroke="#7efffa" stroke-width="4" stroke-linecap="round"/>
+      </g>
       <g transform="scale(-1 1)">
         <g transform="translate(-89 -5) rotate(-10)">
           <rect x="-16" width="33" height="79" y="-39" rx="16" fill="url(#pad)" stroke="#130924" stroke-width="3"/>

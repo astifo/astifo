@@ -1,7 +1,7 @@
 <details>
 <summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=27c95a0e1aca">
-  <img src="assets/hero-light.svg?v=27c95a0e1aca" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=91244acc5656">
+  <img src="assets/hero-light.svg?v=91244acc5656" width="100%" alt="Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.">
 </picture></summary>
 
 <img width="100%" src="assets/terminal.svg?v=91d54a82adea" alt="0ff5cr!pt:~$ whoami · Rajesh B, Astifo · Ethical Hacker · Vulnerability &amp; Bug Hunter · Developer · AI Explorer · B.Tech CSE (Cybersecurity), VIT Chennai · Digital forensics, Windows telemetry and graph neural networks · 0ff5cr!pt:~$ exit · Logged out. Scout still on patrol.">
