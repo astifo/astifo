@@ -6,6 +6,35 @@ Cloudflare serves the live calendar, streaks, project highlights and tool icons.
 2. Open the profile in both themes. Check the terminal, links and games. GitHub's image proxy may cache older images.
 3. To change permanent text, edit the config, run `python scripts/build.py` using Python 3.10+ and authenticated GitHub CLI, then review the README and artwork before committing intended changes. The files in assets and variants are local snapshots.
 
+## Problem and scope
+
+The profile introduces Rajesh B and his work. It needs fresh activity graphics without adding half-hourly commits to the profile history.
+
+## Features, implementation and technology stack
+
+| Capability | Technology and source | Behavior |
+| --- | --- | --- |
+| Identity | profile.config.json, scripts/build.py and scripts/art.py | Produces the profile README and themed SVG artwork. |
+| Interaction | GitHub Pages | Hosts pointer interaction and a randomized introduction game. |
+| Activity | Cloudflare scheduled images and scripts/check_images.py | Supplies light and dark calendar, tools and trace images. |
+
+### Workflow
+
+```mermaid
+flowchart LR
+    A["Edit profile config"] --> B["Build preview"] --> C["Review artwork"] --> D["Publish intentional changes"]
+```
+
+### Usage and verification
+
+Use the maintenance steps below. Run python scripts/check_images.py and compare UTC timestamps across two half-hour boundaries. Check both themes, links and the Pages experience.
+
+### Limitations and next steps
+
+The README runs no JavaScript. Image caches and scheduler delays can affect when updates appear. GitHub Actions logs alone do not measure the image refresh cadence.
+
+After a theme change check the mobile layout, contrast and static fallback as well as the interactive page.
+
 ## Update in 60 seconds
 
 Edit [profile.config.json](profile.config.json) on main, change a value inside the quotes, regenerate locally, review and commit the intended files. Use only public text. All examples below illustrate format. They are not new biographical claims. Empty personal fields disappear. Copy LinkedIn text manually. No scraping or automatic synchronization.
