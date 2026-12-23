@@ -31,6 +31,8 @@ Use the maintenance steps below. Run python scripts/check_images.py and compare 
 
 ### Limitations and next steps
 
+Both themes mark today with an outlined square and arrow. The date rolls over at 00:00 Asia/Kolkata (18:30 UTC). If GitHub is one day behind, the marker can advance without adding contributions. The image cache expires at the day boundary. Reload an open tab to request a new image.
+
 The README runs no JavaScript. Image caches and scheduler delays can affect when updates appear. GitHub Actions logs alone do not measure the image refresh cadence.
 
 After a theme change check the mobile layout, contrast and static fallback as well as the interactive page.
@@ -64,7 +66,7 @@ The calendar shows the full GitHub contribution calendar. Streaks count consecut
 
 The workbench uses detected languages and graph dependencies alongside additional_stack. Logo paths come from [Simple Icons](https://github.com/simple-icons/simple-icons) under [CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). NetworkX, PyG and PyVis use custom graph symbols. Logos belong to their respective owners.
 
-The inline map animates automatically. GitHub does not pass cursor coordinates to embedded images. The earlier standalone game in docs is independent of the profile. In the README, tap the banner to reveal the terminal, then tap again to close. The scout shows a fixed hand in the README and changes on the daily refresh. Only a winning pick reveals the introduction. The Shuffle link opens docs/intro.html, which picks a new hand on every visit. The terminal replays every 20 seconds.
+The inline map animates automatically. GitHub does not pass cursor coordinates to embedded images. The earlier standalone game in docs is independent of the profile. In the README, tap the banner to reveal the terminal, then tap again to close. The scout shows a fixed hand in the README and changes only when a rebuilt README with a different hand is published. Only a winning pick reveals the introduction. The Shuffle link opens docs/intro.html, which picks a new hand on every visit. The terminal replays every 20 seconds.
 
 The fixed artwork in scripts/lettering.json uses outlines for the motto in [Rubik Glitch](https://fonts.google.com/specimen/Rubik+Glitch), the banner alias in Chiller, and the personal signature in [Hugh is Life Personal Use by Billy Argel](https://www.1001fonts.com/hugh-is-life-personal-use-font.html). No font files are required at runtime.
 
