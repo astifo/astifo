@@ -8,6 +8,12 @@
   "pin": [],
   "hide": [],
   "projects": {
+    "Nivara": {
+      "blurb": "Coordinate disaster response in Chennai, from a request for help to dispatch."
+    },
+    "SocioSolve": {
+      "blurb": "Bring citizens and teams together to report and solve local civic problems."
+    },
     "graph_conversion": {
       "title": "GraphVerse",
       "blurb": "Turn a Windows snapshot into a graph of processes, memory and sockets."

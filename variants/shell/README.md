@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/rajeshb-astifo/"><img src="assets/linkedin.svg?v=5" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:hello.astifo@gmail.com"><img src="assets/email.svg?v=5" height="40" alt="Email Rajesh" title="hello.astifo@gmail.com" align="middle"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello.astifo%40gmail.com&amp;su=Hello%20from%20GitHub&amp;body=Hi%20Rajesh%2C%0A%0AI%20found%20your%20GitHub%20profile%20and%20wanted%20to%20reach%20out%20about%20%5Btopic%5D.%0A%0A%5BYour%20message%5D%0A%0ABest%2C%0A%5BYour%20name%5D"><img src="assets/email.svg?v=5" height="40" alt="Email Rajesh" title="hello.astifo@gmail.com" align="middle"></a>
   &nbsp;
   <a href="https://github.com/astifo"><img src="assets/scanner.svg?v=5" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>
@@ -51,42 +51,24 @@ Rock beats scissors. Try again.
 
 ## 🛰️ &nbsp; Follow the trace
 
-`01`  **[Malware Analysis](https://github.com/astifo/Malware_Analysis)**<br>
-Explore ransomware traces in 3D and train a graph neural network on the same data.
+<a href="https://github.com/astifo?tab=repositories"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/trace-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/trace-light.svg" width="100%" alt="Current project highlights · Browse all repositories">
+</picture></a>
 
-`02`  **[GraphVerse](https://github.com/astifo/graph_conversion)**<br>
-Turn a Windows snapshot into a graph of processes, memory and sockets.
-
-`03`  **[RoguePlanet](https://github.com/astifo/RoguePlanet)**<br>
-Why does a Windows Defender race condition behave differently from one machine to the next?
-
-## 🟣 &nbsp; Activity
+## 🟣 &nbsp; GitHub Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=92c20b5a0ed3">
-  <img src="assets/activity-light.svg?v=92c20b5a0ed3" width="100%" alt="GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days">
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/activity-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/activity-light.svg" width="100%" alt="Public and anonymized private contributions, streaks, active days and top public project languages">
 </picture>
-
-GitHub calendar through 2026-12-21 · Last 365 days · Current streak 16 days · Best streak 79 days · 267 active days
 
 ## ⚡ &nbsp; Astifo’s Workbench
 
-<details>
-<summary><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg?v=f69206ee8506">
-  <img src="assets/tools-light.svg?v=f69206ee8506" width="100%" alt="Open the workbench · C++, Python, NetworkX, PyG, PyVis, CMake, PyTorch, TypeScript, React, Next.js, Express, Git">
-</picture></summary>
-
-**Code** · C++, Python<br>
-**Graphs** · NetworkX, PyG, PyVis<br>
-**Build** · CMake<br>
-**ML** · PyTorch<br>
-**Web** · TypeScript, React, Next.js, Express<br>
-**Tools** · Git
-
-**See it in use** · [Malware Analysis](https://github.com/astifo/Malware_Analysis) · [GraphVerse](https://github.com/astifo/graph_conversion) · [RoguePlanet](https://github.com/astifo/RoguePlanet)
-
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://astifo-profile-images.astifohub.workers.dev/tools-dark.svg">
+  <img src="https://astifo-profile-images.astifohub.workers.dev/tools-light.svg" width="100%" alt="Languages, platforms, tools and security tools">
+</picture>
 
 ## 🌙 &nbsp; 0ff5cr!pt
 

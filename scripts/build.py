@@ -3,13 +3,14 @@ import json
 import hashlib
 import os
 from html import escape
+from urllib.parse import urlencode, quote
 import re
 import subprocess
 from collections import Counter
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree
-from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, streaks, terminal, HANDS, match, availability
+from art import THEMES, hero, metrics, arsenal, contact_icon, signoff, scanner, terminal, HANDS, match, availability
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT/'profile.config.json').read_text(encoding='utf8'))
@@ -77,8 +78,8 @@ LIVE = 'https://astifo-profile-images.astifohub.workers.dev/'
 def picture(name, alt):
     if name in ('activity', 'tools', 'trace'):
         label = {
-            'activity': 'GitHub contribution calendar · Current streak, best streak and active days over the last 365 days',
-            'tools': 'Open the workbench · Languages and tools from public projects',
+            'activity': 'Public and anonymized private contributions, streaks, active days and top public project languages',
+            'tools': 'Languages, platforms, tools and security tools',
             'trace': 'Current project highlights · Browse all repositories',
         }[name]
         return f'''<picture>
@@ -91,10 +92,17 @@ def picture(name, alt):
 </picture>'''
 
 
+def gmail_compose():
+    params = {
+        'view': 'cm', 'fs': '1', 'to': CFG['email'],
+        'su': 'Hello from GitHub',
+        'body': 'Hi Rajesh,\n\nI found your GitHub profile and wanted to reach out about [topic].\n\n[Your message]\n\nBest,\n[Your name]',
+    }
+    return escape('https://mail.google.com/mail/?' + urlencode(params, quote_via=quote))
+
+
 def readme(theme, repos, names, newest, langs, stack, weeks):
     li = CFG['linkedin']
-    def link(n):
-        return f"[{CFG['projects'].get(n,{}).get('title',n)}]({URL}/{n})"
     hero_image = picture('hero','Rajesh B · Astifo — Hack Never Says Me Bye. Jack in to view the terminal.')
     intro = f'''<details>
 <summary>{hero_image}</summary>
@@ -112,7 +120,7 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
 <p align="center">
   <a href="{escape(li['url'])}"><img src="assets/linkedin.svg?v=5" height="40" alt="LinkedIn" title="LinkedIn" align="middle"></a>
   &nbsp;
-  <a href="mailto:{escape(CFG['email'])}"><img src="assets/email.svg?v=5" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
+  <a href="{gmail_compose()}"><img src="assets/email.svg?v=5" height="40" alt="Email Rajesh" title="{escape(CFG['email'])}" align="middle"></a>
   &nbsp;
   <a href="{URL}"><img src="assets/scanner.svg?v=5" height="28" alt="" align="middle"><img src="https://komarev.com/ghpvc/?username=astifo&amp;color=7844cc&amp;style=for-the-badge&amp;label=PROFILE+VIEWS" height="28" alt="Profile views" align="middle"></a>
 </p>'''
@@ -136,20 +144,8 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
         intro += '\n\n'+' · '.join(filter(None,[CFG['now'],CFG['learning']]))
     projects = '## 🛰️ &nbsp; Follow the trace'
     projects += f'\n\n<a href="{URL}?tab=repositories">' + picture('trace', '') + '</a>'
-    for i,n in enumerate(names,1):
-        blurb = CFG['projects'].get(n,{}).get('blurb') or repos[n]['description']
-        projects += f'\n\n`0{i}`  **{link(n)}**'
-        if blurb:
-            projects += '<br>\n'+re.sub(r'[\[\]<>!*_`\\]', '', blurb.replace('\n',' '))
-    kit = ('## ⚡ &nbsp; Astifo’s Workbench\n\n<details>\n<summary>'+
-           picture('tools','Open the workbench · '+', '.join(v for vs in stack.values() for v in vs))+
-           '</summary>\n\n'+'<br>\n'.join('**'+group+'** · '+', '.join(values) for group,values in stack.items())+
-           '\n\n**See it in use** · ' + ' · '.join(link(n) for n in names) + '\n\n</details>')
-    current,best,active = streaks(weeks)
-    alt = f'GitHub calendar through {weeks[-1]["contributionDays"][-1]["date"]} · Last 365 days · Current streak {current} days · Best streak {best} days · {active} active days'
-    stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity',alt)
-    if theme != 'echo':
-        stats += '\n\n'+alt
+    kit = '## ⚡ &nbsp; Astifo’s Workbench\n\n' + picture('tools', '')
+    stats = '## 🟣 &nbsp; GitHub Activity\n\n'+picture('activity','')
     sections = [intro,projects,stats,kit]
     extra = []
     if CFG['goal'] or CFG['hobbies']:

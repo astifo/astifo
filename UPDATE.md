@@ -76,7 +76,13 @@ The custom SVG panels embed a Latin subset of [Roboto](https://github.com/google
 
 At the hour and half hour, the image service reads the public contribution calendar and public repository metadata. It validates the calendar before replacing the last successful images. No GitHub credential is configured on the image service. Public requests only retrieve fixed SVGs. Check the X-Profile-Updated response header for freshness. A snapshot value indicates the bundled fallback.
 
-The live strip ranks pins, featured projects and recent pushes. The detailed Markdown links and text below it remain curated until regenerated. The live workbench uses up to four primary languages from the public repository list, selected dependency files and configured tools. The expanded text uses the generator’s language breakdown and updates during a manual rebuild. The service retains previous images if a source fails, public API limits are reached or the project set exceeds its safety bounds (20 eligible repositories or 30 listed). The read-only GitHub timer checks the results independently. GitHub may delay scheduled checks.
+The email icon opens Gmail with an editable draft. Visitors choose whether to send it. Update gmail_compose in scripts/build.py to change the message.
+
+Follow the trace renders three public project titles and descriptions together. A public description of at least 48 characters takes priority, then a configured blurb, a shorter description or a project label. The entire image links to the repository list.
+
+The calendar includes the anonymized private contributions visible on the public GitHub calendar. Keep private contribution sharing enabled for combined totals. The language bars count eligible public projects by primary language, with up to three bars. Percentages use all detected primary languages in that set. Workbench groups languages, platforms, development tools and security tools. Platforms and security entries are curated in the private renderer.
+
+The service retains previous images if a source fails, public API limits are reached or the project set exceeds its safety bounds (20 eligible repositories or 30 listed). The read-only GitHub timer checks the results independently. GitHub may delay scheduled checks.
 
 ## New repositories
 
