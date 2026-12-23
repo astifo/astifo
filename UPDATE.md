@@ -90,7 +90,7 @@ The timer runs at minutes 00 and 30. Total contributions comes from the same cal
 
 The first successful refresh of each IST day fetches all private aggregates including commits. Later slots request just the commit count. The app uses a fresh read-only installation token for each query. A failed query preserves the last successful snapshot and retries on the next timer tick. Check both activity themes and compare timestamps after the next boundary. GitHub image caching can delay visible updates. Never publish credentials or private repository lists.
 
-The date under the cards refers to the daily aggregate. Stars and language shares use the same repository scope as commits. Language percentages reflect GitHub language bytes rounded to tenths, with small entries grouped as Other. PRs, merged PRs and issues are lifetime viewer totals accessible to the reader.
+The Activity image ends with the statistics cards. Use the response headers above to check freshness. Stars and language shares use the same repository scope as commits. Language percentages reflect GitHub language bytes rounded to tenths, with small entries grouped as Other. PRs, merged PRs and issues are lifetime viewer totals accessible to the reader.
 
 Workbench groups languages, platforms, development tools and security tools. Platforms and security entries are curated in the private renderer.
 
