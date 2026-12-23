@@ -80,9 +80,17 @@ The email icon opens Gmail with an editable draft. Visitors choose whether to se
 
 Follow the trace renders three public project titles and descriptions together. A public description of at least 48 characters takes priority, then a configured blurb, a shorter description or a project label. The entire image links to the repository list.
 
-The calendar includes the anonymized private contributions visible on the public GitHub calendar. Keep private contribution sharing enabled for combined totals. The daily Activity cards use a separate verified aggregate. Commits count authored default-branch commits over the past 365 days in accessible owned non-forks. Stars and language shares use the same repository scope. Language percentages reflect GitHub language bytes, rounded to tenths, with small entries grouped as Other. PRs, merged PRs and issues are lifetime viewer totals accessible to the reader. These figures are independent of contribution counts. The date under the cards shows the last successful aggregation in India.
+The timer runs at minutes 00 and 30. Total contributions comes from the same calendar as the heat map, including anonymized private contributions when sharing is enabled. Total commits counts commits authored by the profile owner over the past 365 days on default branches of accessible owned non-fork repositories. These totals measure different activity and can differ.
 
-The existing 30-minute timer checks whether a new aggregate is due at the start of each IST day. After success it skips the private query for the rest of the day. A failed or incomplete result leaves the previous snapshot intact for the next attempt. If the date falls behind, check the private reader permissions and credential expiry. Never store a credential or private repository list in this repository.
+| Activity data | Refresh | Check the response header |
+|---|---|---|
+| Heat map and total contributions | Every half hour | X-Profile-Updated |
+| Total commits | Every half hour | X-Commits-Updated |
+| Stars, PRs, merged PRs, issues and languages | Daily at midnight in India | X-Stats-Updated |
+
+The first successful refresh of each IST day fetches all private aggregates including commits. Later slots request just the commit count. The app uses a fresh read-only installation token for each query. A failed query preserves the last successful snapshot and retries on the next timer tick. Check both activity themes and compare timestamps after the next boundary. GitHub image caching can delay visible updates. Never publish credentials or private repository lists.
+
+The date under the cards refers to the daily aggregate. Stars and language shares use the same repository scope as commits. Language percentages reflect GitHub language bytes rounded to tenths, with small entries grouped as Other. PRs, merged PRs and issues are lifetime viewer totals accessible to the reader.
 
 Workbench groups languages, platforms, development tools and security tools. Platforms and security entries are curated in the private renderer.
 
