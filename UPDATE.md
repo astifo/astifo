@@ -80,7 +80,11 @@ The email icon opens Gmail with an editable draft. Visitors choose whether to se
 
 Follow the trace renders three public project titles and descriptions together. A public description of at least 48 characters takes priority, then a configured blurb, a shorter description or a project label. The entire image links to the repository list.
 
-The calendar includes the anonymized private contributions visible on the public GitHub calendar. Keep private contribution sharing enabled for combined totals. The language bars count eligible public projects by primary language, with up to three bars. Percentages use all detected primary languages in that set. Workbench groups languages, platforms, development tools and security tools. Platforms and security entries are curated in the private renderer.
+The calendar includes the anonymized private contributions visible on the public GitHub calendar. Keep private contribution sharing enabled for combined totals. The daily Activity cards use a separate verified aggregate. Commits count authored default-branch commits over the past 365 days in accessible owned non-forks. Stars and language shares use the same repository scope. Language percentages reflect GitHub language bytes, rounded to tenths, with small entries grouped as Other. PRs, merged PRs and issues are lifetime viewer totals accessible to the reader. These figures are independent of contribution counts. The date under the cards shows the last successful aggregation in India.
+
+The existing 30-minute timer checks whether a new aggregate is due at the start of each IST day. After success it skips the private query for the rest of the day. A failed or incomplete result leaves the previous snapshot intact for the next attempt. If the date falls behind, check the private reader permissions and credential expiry. Never store a credential or private repository list in this repository.
+
+Workbench groups languages, platforms, development tools and security tools. Platforms and security entries are curated in the private renderer.
 
 The service retains previous images if a source fails, public API limits are reached or the project set exceeds its safety bounds (20 eligible repositories or 30 listed). The read-only GitHub timer checks the results independently. GitHub may delay scheduled checks.
 

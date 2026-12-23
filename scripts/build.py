@@ -78,7 +78,7 @@ LIVE = 'https://astifo-profile-images.astifohub.workers.dev/'
 def picture(name, alt):
     if name in ('activity', 'tools', 'trace'):
         label = {
-            'activity': 'Public and anonymized private contributions, streaks, active days and top public project languages',
+            'activity': 'Contribution calendar, streaks, GitHub statistics and most used languages',
             'tools': 'Languages, platforms, tools and security tools',
             'trace': 'Current project highlights · Browse all repositories',
         }[name]
@@ -96,7 +96,7 @@ def gmail_compose():
     params = {
         'view': 'cm', 'fs': '1', 'to': CFG['email'],
         'su': 'Hello from GitHub',
-        'body': 'Hi Rajesh,\n\nI found your GitHub profile and wanted to reach out about [topic].\n\n[Your message]\n\nBest,\n[Your name]',
+        'body': 'Hi Rajesh B,\n\nI found your GitHub profile and wanted to reach out about [topic].\n\n[Your message]\n\nBest,\n[Your name]',
     }
     return escape('https://mail.google.com/mail/?' + urlencode(params, quote_via=quote))
 
@@ -143,9 +143,9 @@ def readme(theme, repos, names, newest, langs, stack, weeks):
     if CFG['now'] or CFG['learning']:
         intro += '\n\n'+' · '.join(filter(None,[CFG['now'],CFG['learning']]))
     projects = '## 🛰️ &nbsp; Follow the trace'
-    projects += f'\n\n<a href="{URL}?tab=repositories">' + picture('trace', '') + '</a>'
+    projects += f'\n\n<div><a href="{URL}?tab=repositories">' + picture('trace', '') + '</a></div>'
     kit = '## ⚡ &nbsp; Astifo’s Workbench\n\n' + picture('tools', '')
-    stats = '## 🟣 &nbsp; GitHub Activity\n\n'+picture('activity','')
+    stats = '## 🟣 &nbsp; Activity\n\n'+picture('activity','')
     sections = [intro,projects,stats,kit]
     extra = []
     if CFG['goal'] or CFG['hobbies']:
