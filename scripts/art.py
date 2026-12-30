@@ -1,4 +1,5 @@
 """Local SVG artwork. No external resources or scripts."""
+from datetime import datetime, timedelta, timezone
 from math import cos, sin, pi
 from html import escape
 import json
@@ -238,13 +239,24 @@ def neon(dark):
     return svg('Rajesh B · Astifo — Hack Never Says Me Bye',396,'#100923' if dark else '#53298d',body)
 
 
-def streaks(weeks):
-    days = [day['contributionCount'] for w in weeks for day in w['contributionDays']][-365:]
-    run = best = 0
-    for n in days:
-        run = run+1 if n else 0
-        best = max(best,run)
-    return run,best,sum(n>0 for n in days)
+def streaks(weeks, today=None):
+    today = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    days = [d for w in weeks for d in w['contributionDays']]
+    run = best = active = 0
+    for day in days[-365:]:
+        run = run + 1 if day['contributionCount'] else 0
+        best = max(best, run)
+        active += bool(run)
+    recent = [d for d in days if d['date'] <= today.isoformat()][-365:]
+    if recent and recent[-1]['date'] == today.isoformat() and not recent[-1]['contributionCount']:
+        recent.pop()
+    current = 0
+    if recent and recent[-1]['date'] >= (today - timedelta(days=1)).isoformat():
+        for day in reversed(recent):
+            if not day['contributionCount']:
+                break
+            current += 1
+    return current, best, active
 
 
 def heatmap(weeks, dark):
