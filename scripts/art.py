@@ -273,12 +273,14 @@ def heatmap(weeks, dark):
     pitch = min(17, 884 // (len(weeks)-1))
     left = (960 - pitch*(len(weeks)-1))//2
     last_month = ''
+    previous_x = -40
     for i,week in enumerate(weeks):
         column = []
         x = left+i*pitch
         month = week['contributionDays'][0]['date'][5:7]
         if month != last_month and i < len(weeks)-2:
-            body += label(x-7,73,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(month)-1],ink,15,'')
+            previous_x = max(x-7, previous_x+40)
+            body += label(previous_x,73,'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(month)-1],ink,15,'')
         last_month = month
         for day in week['contributionDays']:
             y = 95+20*day['weekday']
