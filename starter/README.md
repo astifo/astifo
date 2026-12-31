@@ -1,4 +1,4 @@
-<img src=".github/astifo/banner.svg" alt="{{name}} · Astifo" width="100%">
+<img src=".github/astifo/banner.svg" alt="{{name}} · Astifo" title="Scout with the Astifo butterfly clasp" width="100%">
 
 # {{name}}
 
